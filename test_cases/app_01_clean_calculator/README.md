@@ -5,7 +5,6 @@
   - Code contains zero dangerous functions (`eval`, `exec`, `subprocess`, `os.system`).
   - AST Shannon entropy is standard ($H \approx 3.4$).
   - Dependency is verified, reputable, high OpenSSF scorecard with zero known vulnerabilities.
-- **Expected Ground Truth**:
-  - Risk Score: **Low (< 15%)**
-  - Threat Vectors: **None (Clean)**
-  - Gatekeeper Verdict: **APPROVED (CLEAN)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: None (Clean)
+  - Security Profile: Clean baseline with standard library imports.

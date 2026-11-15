@@ -17,7 +17,8 @@ POPULAR_PYPI_PACKAGES = [
     "pyyaml", "six", "certifi", "idna", "charset-normalizer", 
     "typing-extensions", "packaging", "tqdm", "rsa", "pyasn1", 
     "beautifulsoup4", "virtualenv", "pipenv", "torch", "transformers",
-    "scikit-learn", "seaborn", "tornado", "aiohttp", "sqlalchemy"
+    "scikit-learn", "seaborn", "tornado", "aiohttp", "sqlalchemy",
+    "colorama", "python-dotenv", "prettytable", "python-dateutil", "markdown"
 ]
 
 _DYNAMIC_POPULAR_PACKAGES_CACHE = None

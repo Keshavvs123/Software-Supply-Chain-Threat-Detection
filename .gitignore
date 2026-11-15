@@ -30,3 +30,4 @@ outputs/_analyzer_staging/
 outputs/dashboard.html
 
 *.tar.gz
+scratch/chrome_tmp/

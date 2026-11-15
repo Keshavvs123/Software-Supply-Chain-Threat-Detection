@@ -788,18 +788,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 name: "App 01: Scientific Calculator CLI",
                 files: "calculator.py + requirements.txt",
                 category: "Completely Safe (Benign Control)",
-                risk: "7.2%",
-                verdict: "APPROVED (CLEAN)",
                 badge_color: "#10b981",
                 desc: "Clean arithmetic, formulas, and compound interest. 0 SAST findings, verified clean AST."
             },
             {
                 id: 2,
                 name: "App 02: Markdown Document Processor",
-                files: "text_converter.py + requirements.txt",
+                files: "converter.py + requirements.txt",
                 category: "Completely Safe (Benign Utility)",
-                risk: "7.2%",
-                verdict: "APPROVED (CLEAN)",
                 badge_color: "#10b981",
                 desc: "Markdown parser & HTML sanitizer. Clean open-source text processing utility with verified AST."
             },
@@ -808,8 +804,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 name: "App 03: Desktop File Organizer",
                 files: "organizer.py + requirements.txt",
                 category: "Minor / Low Risk",
-                risk: "19.2%",
-                verdict: "APPROVED (LOW RISK)",
                 badge_color: "#38bdf8",
                 desc: "Automated file categorization utility with unpinned dependency boundaries."
             },
@@ -818,38 +812,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 name: "App 04: Weather Intelligence CLI",
                 files: "weather_cli.py + requirements.txt",
                 category: "Moderate Risk (Needs Monitoring)",
-                risk: "41.5%",
-                verdict: "MONITOR (MEDIUM RISK)",
                 badge_color: "#f59e0b",
                 desc: "Network API query client. Unpinned requests with transitive reach flagged for monitoring."
             },
             {
                 id: 5,
                 name: "App 05: Currency Exchange Converter",
-                files: "converter.py + requirements.txt",
+                files: "currency_tool.py + requirements.txt",
                 category: "Targeted Attack (T1 Typosquatting)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Imports typosquatted package 'reqeusts' (Levenshtein distance = 1 from 'requests')."
             },
             {
                 id: 6,
                 name: "App 06: Corporate Employee Directory",
-                files: "directory.py + requirements.txt",
+                files: "employee_directory.py + requirements.txt",
                 category: "Targeted Attack (T2 Dep Confusion)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Namespace hijacking attempt spoofing internal corporate authentication package."
             },
             {
                 id: 7,
                 name: "App 07: System Monitoring Daemon",
-                files: "service.py + setup.py + requirements.txt",
+                files: "sys_monitor.py + setup.py + requirements.txt",
                 category: "Targeted Attack (T5 Install Hook)",
-                risk: "94.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "setup.py overrides cmdclass build/install with curl reverse shell. Caught by hook detector."
             },
@@ -858,8 +844,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 name: "App 08: Cryptographic Protection Utility",
                 files: "crypto_tool.py + requirements.txt",
                 category: "Targeted Attack (T5 Obfuscated Exec)",
-                risk: "96.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Encapsulates high-entropy packed base64 payload (H=7.1) evaluated dynamically via exec()."
             },
@@ -868,18 +852,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 name: "App 09: Web Archival & Link Scraper",
                 files: "web_scraper.py + requirements.txt",
                 category: "Targeted Attack (T6 Transitive CVE)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Benign surface scraper importing dependencies with known high CVSS CVEs (CVSS 7.5+)."
             },
             {
                 id: 10,
                 name: "App 10: Enterprise Workflow Engine",
-                files: "workflow.py + requirements.txt",
+                files: "app.py + requirements.txt",
                 category: "Completely Vulnerable (Compound Incident)",
-                risk: "98.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Compound supply chain attack combining maintainer account hijack (ctx), exec(), and CVEs."
             }
@@ -897,20 +877,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px;">
                             <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #ffffff;">${escapeHtml(app.name)}</strong>
-                            <span class="badge" style="background: ${app.badge_color}22; color: ${app.badge_color}; border: 1px solid ${app.badge_color}55; font-size: 10px; white-space: nowrap;">Expected ~${app.risk}</span>
                         </div>
                         <div style="font-size: 11px; font-family: monospace; color: #38bdf8; margin-bottom: 6px;">
                             📄 ${escapeHtml(app.files)}
                         </div>
-                        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px;">
+                        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
                             ${escapeHtml(app.desc)}
                         </div>
                     </div>
                     <div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between;">
-                            <span>Expected:</span>
-                            <strong style="color: ${app.badge_color};">${escapeHtml(app.verdict)}</strong>
-                        </div>
                         <button class="btn-benchmark-scan" style="margin-bottom: 6px;" onclick="scanBenchmarkApp(${app.id}, 'all')" title="Scan whole application folder (all code + dependencies)">
                             <span>📁</span> Scan Entire Folder
                         </button>
@@ -1472,9 +1447,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                     
                     const bVerdict = document.getElementById("bannerAppVerdictBadge");
                     if (bVerdict) {
-                        const verdict = predData.app_info.expected_verdict || (pr > 0.6 ? "QUARANTINED" : (pr > 0.3 ? "MONITOR" : "APPROVED"));
+                        const verdict = (pr >= 0.50 ? "QUARANTINED (BLOCKED)" : (pr >= 0.35 ? "MONITOR (MEDIUM RISK)" : (pr >= 0.16 ? "APPROVED (LOW RISK)" : "APPROVED (CLEAN)")));
                         bVerdict.innerText = verdict;
-                        bVerdict.className = `badge ${pr > 0.6 ? 'badge-danger' : (pr > 0.3 ? 'badge-warning' : 'badge-success')}`;
+                        bVerdict.className = `badge ${pr >= 0.50 ? 'badge-danger' : (pr >= 0.35 ? 'badge-warning' : 'badge-success')}`;
                     }
                 } else {
                     appBanner.style.display = "none";
@@ -1809,8 +1784,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         // Render 10 Benchmark Applications grid
         renderBenchmarkAppsGrid();
 
-        // Initialize dashboard if predictionData has items (initial page load)
-        renderDashboard(predictionData, graphData);
+        // Initialize dashboard: show benchmark selection & upload home screen if no scan results yet
+        if (predictionData && predictionData.package_risks && Object.keys(predictionData.package_risks).length > 0) {
+            renderDashboard(predictionData, graphData);
+        } else {
+            resetDashboardState(false);
+        }
     </script>
 </body>
 </html>

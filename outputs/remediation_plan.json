@@ -1,19 +1,4 @@
 {
-  "total_vulnerable_packages": 1,
-  "remediation_actions": [
-    {
-      "package": "urllib3",
-      "current_version": "1.26.4",
-      "recommended_version": "2.2.3",
-      "severity": "HIGH",
-      "cves_resolved": [
-        "CVE-2023-45803"
-      ],
-      "cve_count": 1,
-      "max_cvss": 7.5,
-      "transitive_parents": [],
-      "upgrade_command": "pip install --upgrade \"urllib3>=2.2.3\"",
-      "action_summary": "Upgrade urllib3 from 1.26.4 to >=2.2.3 (fixes 1 CVEs)"
-    }
-  ]
+  "total_vulnerable_packages": 0,
+  "remediation_actions": []
 }

@@ -3,12 +3,8 @@ Application 4: Weather & Currency Info Fetcher (MODERATE RISK / WARNING)
 Security Profile: Useful CLI utility, but contains moderate security warnings:
 - Outbound network requests without strict timeouts or certificate pinning.
 - Loose dependency constraints with moderate blast radius.
-- Mild SAST flag on unverified SSL / requests without explicit timeout.
-Expected Risk: Moderate (35% - 48% -> ~36.8% Risk Score).
-Verdict: MONITOR (MEDIUM RISK - Requires observation, not outright quarantined).
-
-[VIVA EXPLANATION - WHY THIS IS IN 'MONITOR' STATUS (36.8% RISK)]:
-1. Why is it NOT Approved (< 30%)?
+[VIVA EXPLANATION - WHY THIS IS IN 'MONITOR' STATUS]:
+1. Why is it flagged for MONITOR?
    - The application performs outbound network fetching.
    - Bandit SAST rule B501 flags `verify=False` (disabled TLS/SSL certificate validation).
    - Missing request timeout creates potential hanging thread / socket resource exhaustion.

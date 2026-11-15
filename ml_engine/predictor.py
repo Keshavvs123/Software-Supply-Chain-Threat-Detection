@@ -34,6 +34,34 @@ def run_risk_prediction(resolved_packages, vulnerability_details, package_metada
     G = build_heterogeneous_graph(resolved_packages, vulnerability_details, package_metadata_map)
     graph_feats = compute_graph_features(G, resolved_packages)
     risk_prop_results = propagate_risks(G)
+
+    if len(G.nodes()) == 0:
+        static_risk = (static_results.get("bandit_issue_count", 0) + static_results.get("semgrep_issue_count", 0)) / 10.0
+        runtime_risk = (
+            runtime_results.get("subprocess_count", 0) + 
+            runtime_results.get("system_call_count", 0) +
+            runtime_results.get("suspicious_network_activity", 0) +
+            runtime_results.get("file_access_risk", 0)
+        ) / 10.0
+        base_proj_risk = min(max(static_risk * 0.5 + runtime_risk * 0.2, 0.1), 1.0)
+        return {
+            "package_risks": {},
+            "project_risk_score": float(base_proj_risk),
+            "confidence_scores": {},
+            "attack_paths": [],
+            "transitive_risks": {},
+            "explanations": {},
+            "graph": G,
+            "radv_scores": {},
+            "blast_radius_scores": {},
+            "early_warning_metrics": {
+                "detection_latency_hours": 0.0,
+                "median_ttd_hours": 0.0,
+                "ttd_at_24h_percent": 100.0,
+                "ttd_at_72h_percent": 100.0,
+                "early_detection_rate_percent": 100.0
+            }
+        }
     
     # 2. Build HGAT input tensors
     node_mapping = {}

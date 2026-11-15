@@ -2,12 +2,8 @@
 Application 3: Desktop File Organizer & Directory Cleaner (LOW RISK / MINOR VULNERABILITY)
 Security Profile: Mostly benign utility, but demonstrates mild security warnings:
 - Operates on user filesystem paths without strict sandboxed chroot.
-- Uses unpinned generic libraries.
-Expected Risk: Low to Mild (15% - 25%).
-Verdict: APPROVED (LOW RISK - ~23.5% Risk Score).
-
 [VIVA EXPLANATION - WHY THIS IS APPROVED / LOW RISK]:
-1. Verdict: APPROVED (Score < 30% Threshold).
+1. Gatekeeper Evaluation: Evaluates to APPROVED (Low Risk).
 2. Why not 0% Risk?
    - File manipulation on the host filesystem: It scans and classifies files (`iterdir()`).
    - If an attacker passes an unrestricted relative path like `../../`, path traversal is theoretically possible without `resolve().is_relative_to()`.
@@ -23,6 +19,12 @@ import os
 import shutil
 import sys
 from pathlib import Path
+try:
+    import colorama
+    import dotenv
+except ImportError:
+    pass
+
 
 # [SECURITY LINE EXPLANATION: STATIC SAFE EXTENSION WHITELIST]
 # Whitelisted extensions ensure the script categorizes known file types predictably.

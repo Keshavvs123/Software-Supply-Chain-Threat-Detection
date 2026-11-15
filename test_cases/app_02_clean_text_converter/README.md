@@ -5,7 +5,6 @@
   - Safe memory-based string transformation.
   - Zero filesystem modifications or subprocess invocations.
   - Dependencies `click` and `markdown` are mature foundational Python community packages with zero active advisories.
-- **Expected Ground Truth**:
-  - Risk Score: **Low (< 15%)**
-  - Threat Vectors: **None (Clean)**
-  - Gatekeeper Verdict: **APPROVED (CLEAN)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: None (Clean)
+  - Security Profile: Clean baseline with verified open-source libraries.

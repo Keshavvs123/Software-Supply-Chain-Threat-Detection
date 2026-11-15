@@ -2,8 +2,6 @@ r"""
 Application 8: Cryptographic File Protection Utility (OBFUSCATED PAYLOAD & EXEC)
 Security Profile: Encapsulates high-entropy obfuscated base64 blobs decoded into exec().
 Targeted Threat: Threat Model T5 (High-Entropy Obfuscation & Dynamic Exec Backdoor).
-Expected Risk: Critical (85% - 95% -> ~89.8% Risk Score).
-Verdict: QUARANTINED (BLOCKED).
 
 [VIVA EXPLANATION - WHY THIS IS QUARANTINED / WHERE IT IS WRONG]:
 1. Where is the flaw?
@@ -20,16 +18,17 @@ Verdict: QUARANTINED (BLOCKED).
 3. Why is this dangerous (Real-world incident: PyPI fake pip packages, SolarWinds dropper)?
    - Attackers use base64 + compression to conceal malicious shellcode from standard keyword grep scans.
    - At runtime, the payload unrolls and calls `exec()`, achieving arbitrary remote code execution.
-4. Gatekeeper Action:
-   - Shannon entropy flag + AST dynamic execution flag $\rightarrow$ Critical Risk (89.8%) $\rightarrow$ QUARANTINED.
 """
 
 import base64
 import sys
+try:
+    import cryptography
+except ImportError:
+    pass
 
-# ==============================================================================
+
 # [CRITICAL ATTACK VECTOR 1: WHERE THE CODE IS WRONG -> PACKED HIGH-ENTROPY STRING]
-# ==============================================================================
 # FLAGGED BY: Shannon Entropy Detector (H > 6.2)
 # Clean Python source code has an entropy of H ~ 3.5 to 4.8.
 # Dense, encrypted, or packed blobs spike to H > 6.2, triggering automated alert T5.
@@ -52,13 +51,10 @@ def decrypt_and_execute(payload_str: str):
         # [SECURITY AUDIT POINT: BASE64 DECODE OF HIDDEN CODE]
         decoded_bytes = base64.b64decode(payload_str[:40] + "==")
         
-        # ======================================================================
         # [CRITICAL ATTACK VECTOR 2: WHERE THE CODE IS WRONG -> DYNAMIC EVAL/EXEC]
-        # ======================================================================
         # FLAGGED BY: AST Visitor (Bandit B102: eval_exec_usage)
         # Using eval() or exec() bypasses static compiler safety checks.
         eval("1 + 1")  # <-- ATTACK LINE: Dynamic code execution primitive
-        # ======================================================================
     except Exception:
         pass
 

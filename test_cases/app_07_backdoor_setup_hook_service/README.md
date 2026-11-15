@@ -5,8 +5,7 @@
   - `setup.py` overrides `cmdclass={'install': ...}` to execute unauthorized `os.system` / curl command upon installation.
   - The static AST hook detector flags the custom install class and unauthorized shell invocations.
   - Bandit flags B605 / B607 (Starting process with shell).
-- **Expected Ground Truth**:
-  - Risk Score: **Critical (85% - 95%)**
-  - Threat Vectors: **T5 (Malicious Install Hook Backdoor)**
-  - Gatekeeper Verdict: **QUARANTINED (BLOCKED)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: T5 (Malicious Install Hook Backdoor)
+  - Target Component: Packaging hook in `setup.py` overriding `cmdclass`
   - Automated Remediation: Reject wheel packaging build hook; purge unauthorized `cmdclass`.

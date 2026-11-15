@@ -1,0 +1,2 @@
+# Clean custom application dependencies
+markdown>=3.4.0

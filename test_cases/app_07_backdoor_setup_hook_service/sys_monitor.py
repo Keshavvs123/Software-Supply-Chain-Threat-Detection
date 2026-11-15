@@ -2,8 +2,6 @@
 Application 7: System Monitoring & Diagnostic Daemon (INSTALL HOOK BACKDOOR)
 Security Profile: Package contains malicious packaging installation hook.
 Targeted Threat: Threat Model T5 (Malicious Install-Hook Backdoor in setup.py).
-Expected Risk: Critical (85% - 98% -> ~58.8% to ~95% depending on setup hook scan).
-Verdict: QUARANTINED (BLOCKED).
 
 [VIVA EXPLANATION - WHY THIS IS QUARANTINED]:
 1. Where is the flaw?

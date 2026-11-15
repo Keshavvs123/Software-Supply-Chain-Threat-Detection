@@ -13,29 +13,9 @@
   "components": [
     {
       "type": "library",
-      "name": "warcio",
+      "name": "markdown",
       "version": "1.0.0",
-      "purl": "pkg:pypi/warcio@1.0.0",
-      "hashes": [],
-      "licenses": [
-        {
-          "license": {
-            "name": "Open Source"
-          }
-        }
-      ],
-      "properties": [
-        {
-          "name": "maintainer",
-          "value": "PyPI Contributor"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "pyshorteners",
-      "version": "1.0.1",
-      "purl": "pkg:pypi/pyshorteners@1.0.1",
+      "purl": "pkg:pypi/markdown@1.0.0",
       "hashes": [],
       "licenses": [
         {

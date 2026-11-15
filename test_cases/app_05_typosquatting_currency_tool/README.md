@@ -5,8 +5,7 @@
   - The application imports `reqeusts` instead of the genuine `requests` package.
   - Levenshtein distance: $\text{dist}(\text{"reqeusts"}, \text{"requests"}) = 1 \le 2$.
   - The typosquatted package has zero legitimate downloads and lacks public provenance.
-- **Expected Ground Truth**:
-  - Risk Score: **High (75% - 85%)**
-  - Threat Vectors: **T1 (Typosquatting)**
-  - Gatekeeper Verdict: **QUARANTINED (BLOCKED)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: T1 (Typosquatting Supply-Chain Attack)
+  - Target Component: Imposter package `reqeusts` targeting `requests`
   - Automated Remediation: Replace `reqeusts` with canonical verified `requests>=2.31.0`.

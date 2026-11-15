@@ -2,8 +2,6 @@
 Application 6: Corporate Employee Directory Microservice (DEPENDENCY CONFUSION)
 Security Profile: Enterprise directory service shadowed by public registry package.
 Targeted Threat: Threat Model T2 (Dependency Confusion Namespace Shadowing).
-Expected Risk: High (70% - 85% -> ~64.8% Risk Score).
-Verdict: QUARANTINED (BLOCKED).
 
 [VIVA EXPLANATION - WHY THIS IS QUARANTINED / WHERE IT IS WRONG]:
 1. Where is the flaw?

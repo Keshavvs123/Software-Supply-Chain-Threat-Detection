@@ -1,0 +1,3 @@
+# Transitive Vulnerability Supply Chain Manifest
+pyshorteners==1.0.1
+warcio==1.0.0

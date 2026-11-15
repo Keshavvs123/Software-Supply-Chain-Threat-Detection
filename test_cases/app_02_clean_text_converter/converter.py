@@ -4,7 +4,7 @@ Security Profile: 100% Safe utility with standard click and markdown packages.
 Zero external shell execution, safe string parsing only.
 
 [VIVA EXPLANATION - WHY THIS IS APPROVED / SECURE]:
-1. Verdict: APPROVED (LOW RISK - ~19.2% Risk Score).
+1. Gatekeeper Evaluation: Evaluates to APPROVED (Clean / Low Risk).
 2. Clean Dependency Graph:
    - Uses well-maintained, established libraries (`markdown`).
    - High OpenSSF Scorecard rating (>7.5/10), millions of PyPI downloads.

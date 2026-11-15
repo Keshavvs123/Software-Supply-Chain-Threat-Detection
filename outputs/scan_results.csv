@@ -1,3 +1,2 @@
 Package,Version,Direct Dependencies,Indirect Dependencies,Direct Dependency Count,Indirect Dependency Count,Total Dependency Count,SAST Issues,Runtime Telemetry Issues,HGAT GNN Risk,LSTM Drift Risk,Composite Risk Score,Confidence,Risk Level,Recommended Remediation
-warcio,1.0.0,None,None,0,0,0,0,0,0.07296823710203171,0.2749285101890564,0.1537523463368416,0.9038742960989474,Low,Safe / No remediation required
-pyshorteners,1.0.1,None,None,0,0,0,0,0,0.01315696444362402,0.1833062618970871,0.08121668342500925,0.9256349949724971,Low,Safe / No remediation required
+markdown,1.0.0,None,None,0,0,0,0,0,0.20963364839553833,0.32459327578544617,0.25561749935150146,0.8733147501945495,Low,Safe / No remediation required

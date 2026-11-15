@@ -5,7 +5,6 @@
   - Contains network requests without strict timeouts.
   - Dependencies are unpinned, exposing the application to upstream version drift.
   - Network blast radius and transitive tree depth warrant security logging.
-- **Expected Ground Truth**:
-  - Risk Score: **Moderate (~35% - 48%)**
-  - Threat Vectors: **Potential Upstream Drift Warning**
-  - Gatekeeper Verdict: **MONITOR (MEDIUM RISK)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: Upstream Unpinned Dependency Boundaries
+  - Security Profile: Network fetch client requiring monitoring posture.

@@ -6,20 +6,9 @@ DocumentNamespace: http://spdx.org/spdxdocs/python-supply-chain-analysis-documen
 Creator: Tool: AI Software Supply Chain Threat Detector
 Created: 2026-06-11T12:00:00Z
 
-PackageName: warcio
-SPDXID: SPDXRef-Package-warcio
+PackageName: markdown
+SPDXID: SPDXRef-Package-markdown
 PackageVersion: 1.0.0
-PackageDownloadLocation: NOASSERTION
-FilesAnalyzed: false
-PackageLicenseConcluded: Open Source
-PackageLicenseDeclared: Open Source
-PackageCopyrightText: NOASSERTION
-PackageSummary: Python library dependencies.
-
-
-PackageName: pyshorteners
-SPDXID: SPDXRef-Package-pyshorteners
-PackageVersion: 1.0.1
 PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: false
 PackageLicenseConcluded: Open Source

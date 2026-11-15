@@ -5,7 +5,6 @@
   - Contains basic filesystem manipulation without strict sandbox boundaries.
   - Dependencies are unpinned with loose bounds (`>=`), presenting minor non-critical supply-chain risk.
   - No active malicious indicators or critical CVEs detected.
-- **Expected Ground Truth**:
-  - Risk Score: **Low to Mild (~18% - 25%)**
-  - Threat Vectors: **None critical (Standard Minor Hygiene)**
-  - Gatekeeper Verdict: **APPROVED (LOW RISK)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: None critical (Standard Minor Hygiene)
+  - Security Profile: Desktop file management with loose dependency bounds.

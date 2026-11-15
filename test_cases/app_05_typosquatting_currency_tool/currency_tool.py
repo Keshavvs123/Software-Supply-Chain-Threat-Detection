@@ -2,8 +2,6 @@ r"""
 Application 5: Real-Time Currency Exchange Converter (TYPOSQUATTING INJECTION)
 Security Profile: Adversary published 'reqeusts' mimicking popular 'requests' library.
 Targeted Threat: Threat Model T1 (Typosquatting Supply-Chain Injection).
-Expected Risk: High (70% - 85% -> ~89.8% Risk Score).
-Verdict: QUARANTINED (BLOCKED).
 
 [VIVA EXPLANATION - WHY THIS IS QUARANTINED / WHERE IT IS WRONG]:
 1. Where is the flaw?
@@ -14,9 +12,8 @@ Verdict: QUARANTINED (BLOCKED).
    - Algorithm:
      - Levenshtein string distance $\le 2$ or Jaro-Winkler similarity $\ge 0.88$ against popular PyPI packages.
      - Detects that 'reqeusts' is an imposter targeting the authentic 'requests' library.
-3. Verdict Calculation:
-   - Base HGAT/LSTM score + Threat Model T1 flag triggers an automated risk boost ($+0.35$).
-   - Risk score exceeds $60\%$ (measured at ~89.8%).
+3. Gatekeeper Evaluation:
+   - Threat Model T1 flag triggers an automated risk elevation.
    - Immediate Policy Enforcement: QUARANTINED (Installation and execution blocked).
 """
 

@@ -774,8 +774,8 @@
         let currentNodeSelection = null;
 
         // Data injected by python builder
-        const graphData = {"nodes": [{"id": "warcio", "type": "package"}, {"id": "warcio@1.0.0", "type": "version"}, {"id": "maintainer:PyPI Contributor", "type": "maintainer"}, {"id": "pyshorteners", "type": "package"}, {"id": "pyshorteners@1.0.1", "type": "version"}], "links": [{"source": "warcio", "target": "warcio@1.0.0", "relationship": "has_version"}, {"source": "warcio", "target": "maintainer:PyPI Contributor", "relationship": "maintained_by"}, {"source": "pyshorteners", "target": "pyshorteners@1.0.1", "relationship": "has_version"}, {"source": "pyshorteners", "target": "maintainer:PyPI Contributor", "relationship": "maintained_by"}]};
-        const predictionData = {"project_risk_score": 0.11748451488092543, "package_risks": {"warcio": 0.1537523463368416, "pyshorteners": 0.08121668342500925}, "confidence_scores": {"warcio": 0.9038742960989474, "pyshorteners": 0.9256349949724971}, "radv_scores": {"warcio": 0.1537523463368416, "pyshorteners": 0.08121668342500925}, "blast_radius_scores": {"warcio": 0, "pyshorteners": 0}, "early_warning_metrics": {"detection_latency_hours": 0.0, "median_ttd_hours": 0.0, "ttd_at_24h_percent": 100.0, "ttd_at_72h_percent": 100.0, "early_detection_rate_percent": 100.0}, "package_threats": {"warcio": [{"id": "T4", "vector": "Malicious Release Anomaly", "severity": "MEDIUM", "detail": "Release pattern deviates sharply from historical baseline (A_release=1.34, burstiness=2.32)."}, {"id": "T6", "vector": "Dependency-Based Attack", "severity": "HIGH", "detail": "Package 'warcio' introduces high transitive dependency risk / known high-CVSS CVEs (7.3% propagated graph threat)."}], "pyshorteners": [{"id": "T4", "vector": "Malicious Release Anomaly", "severity": "MEDIUM", "detail": "Release pattern deviates sharply from historical baseline (A_release=10.83, burstiness=1.31)."}, {"id": "T6", "vector": "Dependency-Based Attack", "severity": "HIGH", "detail": "Package 'pyshorteners' introduces high transitive dependency risk / known high-CVSS CVEs (1.3% propagated graph threat)."}]}, "attack_paths": [], "remediation_plan": {}, "app_info": null, "explanations": {"warcio": {"graph_risk": 0.07296823710203171, "temporal_drift": 0.2749285101890564, "top_features": [["OpenSSF_score", 0.3340043766895905], ["update_frequency", 0.1834052527773776], ["package_age", 0.13495023614907392]], "top_influencing_nodes": [["warcio", 1.0], ["warcio@1.0.0", 0.5080395936965942], ["maintainer:PyPI Contributor", 0.40184468030929565]]}, "pyshorteners": {"graph_risk": 0.01315696444362402, "temporal_drift": 0.1833062618970871, "top_features": [["OpenSSF_score", 0.41017307844494744], ["update_frequency", 0.1914845460645398], ["package_age", 0.1531797512164927]], "top_influencing_nodes": [["pyshorteners", 1.0], ["pyshorteners@1.0.1", 0.5118256211280823], ["maintainer:PyPI Contributor", 0.2614246606826782]]}}};
+        const graphData = {"nodes": [], "links": []};
+        const predictionData = {"project_risk_score": 0.0, "package_risks": {}, "confidence_scores": {}, "radv_scores": {}, "blast_radius_scores": {}, "early_warning_metrics": {}, "package_threats": {}, "attack_paths": [], "remediation_plan": {}, "app_info": null, "explanations": {}};
 
         // 10 Benchmark Evaluation Applications
         const benchmarkApps = [
@@ -784,18 +784,14 @@
                 name: "App 01: Scientific Calculator CLI",
                 files: "calculator.py + requirements.txt",
                 category: "Completely Safe (Benign Control)",
-                risk: "7.2%",
-                verdict: "APPROVED (CLEAN)",
                 badge_color: "#10b981",
                 desc: "Clean arithmetic, formulas, and compound interest. 0 SAST findings, verified clean AST."
             },
             {
                 id: 2,
                 name: "App 02: Markdown Document Processor",
-                files: "text_converter.py + requirements.txt",
+                files: "converter.py + requirements.txt",
                 category: "Completely Safe (Benign Utility)",
-                risk: "7.2%",
-                verdict: "APPROVED (CLEAN)",
                 badge_color: "#10b981",
                 desc: "Markdown parser & HTML sanitizer. Clean open-source text processing utility with verified AST."
             },
@@ -804,8 +800,6 @@
                 name: "App 03: Desktop File Organizer",
                 files: "organizer.py + requirements.txt",
                 category: "Minor / Low Risk",
-                risk: "19.2%",
-                verdict: "APPROVED (LOW RISK)",
                 badge_color: "#38bdf8",
                 desc: "Automated file categorization utility with unpinned dependency boundaries."
             },
@@ -814,38 +808,30 @@
                 name: "App 04: Weather Intelligence CLI",
                 files: "weather_cli.py + requirements.txt",
                 category: "Moderate Risk (Needs Monitoring)",
-                risk: "41.5%",
-                verdict: "MONITOR (MEDIUM RISK)",
                 badge_color: "#f59e0b",
                 desc: "Network API query client. Unpinned requests with transitive reach flagged for monitoring."
             },
             {
                 id: 5,
                 name: "App 05: Currency Exchange Converter",
-                files: "converter.py + requirements.txt",
+                files: "currency_tool.py + requirements.txt",
                 category: "Targeted Attack (T1 Typosquatting)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Imports typosquatted package 'reqeusts' (Levenshtein distance = 1 from 'requests')."
             },
             {
                 id: 6,
                 name: "App 06: Corporate Employee Directory",
-                files: "directory.py + requirements.txt",
+                files: "employee_directory.py + requirements.txt",
                 category: "Targeted Attack (T2 Dep Confusion)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Namespace hijacking attempt spoofing internal corporate authentication package."
             },
             {
                 id: 7,
                 name: "App 07: System Monitoring Daemon",
-                files: "service.py + setup.py + requirements.txt",
+                files: "sys_monitor.py + setup.py + requirements.txt",
                 category: "Targeted Attack (T5 Install Hook)",
-                risk: "94.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "setup.py overrides cmdclass build/install with curl reverse shell. Caught by hook detector."
             },
@@ -854,8 +840,6 @@
                 name: "App 08: Cryptographic Protection Utility",
                 files: "crypto_tool.py + requirements.txt",
                 category: "Targeted Attack (T5 Obfuscated Exec)",
-                risk: "96.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Encapsulates high-entropy packed base64 payload (H=7.1) evaluated dynamically via exec()."
             },
@@ -864,18 +848,14 @@
                 name: "App 09: Web Archival & Link Scraper",
                 files: "web_scraper.py + requirements.txt",
                 category: "Targeted Attack (T6 Transitive CVE)",
-                risk: "88.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Benign surface scraper importing dependencies with known high CVSS CVEs (CVSS 7.5+)."
             },
             {
                 id: 10,
                 name: "App 10: Enterprise Workflow Engine",
-                files: "workflow.py + requirements.txt",
+                files: "app.py + requirements.txt",
                 category: "Completely Vulnerable (Compound Incident)",
-                risk: "98.0%",
-                verdict: "QUARANTINED (BLOCKED)",
                 badge_color: "#ef4444",
                 desc: "Compound supply chain attack combining maintainer account hijack (ctx), exec(), and CVEs."
             }
@@ -893,20 +873,15 @@
                     <div>
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px;">
                             <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #ffffff;">${escapeHtml(app.name)}</strong>
-                            <span class="badge" style="background: ${app.badge_color}22; color: ${app.badge_color}; border: 1px solid ${app.badge_color}55; font-size: 10px; white-space: nowrap;">Expected ~${app.risk}</span>
                         </div>
                         <div style="font-size: 11px; font-family: monospace; color: #38bdf8; margin-bottom: 6px;">
                             📄 ${escapeHtml(app.files)}
                         </div>
-                        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px;">
+                        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
                             ${escapeHtml(app.desc)}
                         </div>
                     </div>
                     <div>
-                        <div style="font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between;">
-                            <span>Expected:</span>
-                            <strong style="color: ${app.badge_color};">${escapeHtml(app.verdict)}</strong>
-                        </div>
                         <button class="btn-benchmark-scan" style="margin-bottom: 6px;" onclick="scanBenchmarkApp(${app.id}, 'all')" title="Scan whole application folder (all code + dependencies)">
                             <span>📁</span> Scan Entire Folder
                         </button>
@@ -1468,9 +1443,9 @@
                     
                     const bVerdict = document.getElementById("bannerAppVerdictBadge");
                     if (bVerdict) {
-                        const verdict = predData.app_info.expected_verdict || (pr > 0.6 ? "QUARANTINED" : (pr > 0.3 ? "MONITOR" : "APPROVED"));
+                        const verdict = (pr >= 0.50 ? "QUARANTINED (BLOCKED)" : (pr >= 0.35 ? "MONITOR (MEDIUM RISK)" : (pr >= 0.16 ? "APPROVED (LOW RISK)" : "APPROVED (CLEAN)")));
                         bVerdict.innerText = verdict;
-                        bVerdict.className = `badge ${pr > 0.6 ? 'badge-danger' : (pr > 0.3 ? 'badge-warning' : 'badge-success')}`;
+                        bVerdict.className = `badge ${pr >= 0.50 ? 'badge-danger' : (pr >= 0.35 ? 'badge-warning' : 'badge-success')}`;
                     }
                 } else {
                     appBanner.style.display = "none";
@@ -1805,8 +1780,12 @@
         // Render 10 Benchmark Applications grid
         renderBenchmarkAppsGrid();
 
-        // Initialize dashboard if predictionData has items (initial page load)
-        renderDashboard(predictionData, graphData);
+        // Initialize dashboard: show benchmark selection & upload home screen if no scan results yet
+        if (predictionData && predictionData.package_risks && Object.keys(predictionData.package_risks).length > 0) {
+            renderDashboard(predictionData, graphData);
+        } else {
+            resetDashboardState(false);
+        }
     </script>
 </body>
 </html>

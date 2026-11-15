@@ -5,8 +5,7 @@
   - Contains packed, multi-layer hex/base64 encoded blocks with high Shannon entropy ($H > 6.5$).
   - Invokes `eval()` / `exec()` dynamically on decoded buffer without verification.
   - AST security visitor flags `eval_exec_usage` and high encoded string ratio ($> 15\%$).
-- **Expected Ground Truth**:
-  - Risk Score: **Critical (85% - 95%)**
-  - Threat Vectors: **T5 (High-Entropy Obfuscated Payload)**
-  - Gatekeeper Verdict: **QUARANTINED (BLOCKED)**
+- **Supply-Chain Security Profile**:
+  - Threat Vectors: T5 (High-Entropy Obfuscated Payload with Dynamic Exec)
+  - Target Component: High-entropy packed blobs decoded into `eval`/`exec`
   - Automated Remediation: Reject payload; eliminate unverified dynamic evaluation primitives.
