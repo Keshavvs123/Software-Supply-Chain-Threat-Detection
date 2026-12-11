@@ -6,9 +6,20 @@ DocumentNamespace: http://spdx.org/spdxdocs/python-supply-chain-analysis-documen
 Creator: Tool: AI Software Supply Chain Threat Detector
 Created: 2026-06-11T12:00:00Z
 
-PackageName: markdown
-SPDXID: SPDXRef-Package-markdown
-PackageVersion: 1.0.0
+PackageName: reqeusts
+SPDXID: SPDXRef-Package-reqeusts
+PackageVersion: 2.28.1
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageLicenseConcluded: Open Source
+PackageLicenseDeclared: Open Source
+PackageCopyrightText: NOASSERTION
+PackageSummary: Python library dependencies.
+
+
+PackageName: click
+SPDXID: SPDXRef-Package-click
+PackageVersion: 8.5.1
 PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: false
 PackageLicenseConcluded: Open Source

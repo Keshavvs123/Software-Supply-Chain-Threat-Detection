@@ -3,7 +3,6 @@ Application 4: Weather & Currency Info Fetcher (MODERATE RISK / WARNING)
 Security Profile: Useful CLI utility, but contains moderate security warnings:
 - Outbound network requests without strict timeouts or certificate pinning.
 - Loose dependency constraints with moderate blast radius.
-[VIVA EXPLANATION - WHY THIS IS IN 'MONITOR' STATUS]:
 1. Why is it flagged for MONITOR?
    - The application performs outbound network fetching.
    - Bandit SAST rule B501 flags `verify=False` (disabled TLS/SSL certificate validation).
@@ -13,6 +12,33 @@ Security Profile: Useful CLI utility, but contains moderate security warnings:
    - It has no backdoor, no typosquats, no command injection.
    - Decision Engine sets verdict to MONITOR: Administrator is alerted to fix TLS verification and add timeouts.
 """
+
+# ==============================================================================
+# [DIRECT vs. INDIRECT DEPENDENCY INVOCATIONS]:
+#
+# Line: `import requests`, `import prettytable`, `import dateutil`
+# 1. Why does the code call them?
+#    - Just like `math.pow()` for math, here the developer calls:
+#      - `requests.get()` to download live weather forecasts over HTTP/HTTPS.
+#      - `prettytable` to render tabular ASCII reports in the console.
+#      - `python-dateutil` to parse RFC weather timestamps.
+# 2. What are the INDIRECT (Transitive) dependencies pulled in?
+#    - `requests` (direct)
+#         ├──> `urllib3` (indirect - manages connection pools & low-level sockets)
+#         ├──> `certifi` (indirect - provides Mozilla TLS/SSL root certificates)
+#         ├──> `idna` (indirect - handles international domain names)
+#         └──> `charset-normalizer` (indirect - detects response character encodings)
+#    - `prettytable` (direct)
+#         └──> `wcwidth` (indirect - computes terminal character column widths)
+#    - `python-dateutil` (direct)
+#         └──> `six` (indirect - Python 2/3 compatibility layer)
+# ==============================================================================
+try:
+    import requests
+    import prettytable
+    import dateutil
+except ImportError:
+    pass
 
 import sys
 import json

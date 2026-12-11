@@ -77,8 +77,8 @@
       ],
       "matched": true,
       "threat_details": [
-        "Established package exhibits anomalous maintainer churn (0.65) combined with dropped commit activity.",
-        "Package surface code appears benign, but introduces high transitive dependency risk (70.0% propagated graph threat)."
+        "Established package 'ctx' exhibits anomalous maintainer churn (0.65) combined with dropped commit activity / account takeover.",
+        "Package 'ctx' introduces high transitive dependency risk / known high-CVSS CVEs (70.0% propagated graph threat)."
       ]
     },
     {
@@ -93,8 +93,8 @@
       "matched": true,
       "threat_details": [
         "Package name 'colorama-v2' is suspiciously close to or combosquats popular library 'colorama' (edit distance=3).",
-        "Established package exhibits anomalous maintainer churn (0.55) combined with dropped commit activity.",
-        "Package surface code appears benign, but introduces high transitive dependency risk (65.0% propagated graph threat)."
+        "Established package 'colorama-v2' exhibits anomalous maintainer churn (0.55) combined with dropped commit activity / account takeover.",
+        "Package 'colorama-v2' introduces high transitive dependency risk / known high-CVSS CVEs (65.0% propagated graph threat)."
       ]
     },
     {
@@ -122,7 +122,7 @@
       "matched": true,
       "threat_details": [
         "Detected high code entropy (6.85) and encoded string constructs (28.0%) suggesting packed or obfuscated payload.",
-        "Package surface code appears benign, but introduces high transitive dependency risk (85.0% propagated graph threat)."
+        "Package 'pyobfuscate-backdoor' introduces high transitive dependency risk / known high-CVSS CVEs (85.0% propagated graph threat)."
       ]
     },
     {
@@ -136,7 +136,7 @@
       "matched": true,
       "threat_details": [
         "Package 'setup-cmdclass-backdoor' contains suspicious setup.py/pyproject.toml build/install hooks executing unauthorized commands.",
-        "Package surface code appears benign, but introduces high transitive dependency risk (80.0% propagated graph threat)."
+        "Package 'setup-cmdclass-backdoor' introduces high transitive dependency risk / known high-CVSS CVEs (80.0% propagated graph threat)."
       ]
     },
     {
@@ -148,7 +148,7 @@
       ],
       "matched": true,
       "threat_details": [
-        "Package surface code appears benign, but introduces high transitive dependency risk (68.0% propagated graph threat)."
+        "Package 'deep-transit-exploit' introduces high transitive dependency risk / known high-CVSS CVEs (68.0% propagated graph threat)."
       ]
     }
   ]

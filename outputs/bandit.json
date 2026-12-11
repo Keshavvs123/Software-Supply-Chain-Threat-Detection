@@ -1,8 +1,13 @@
 {
-  "errors": [],
-  "generated_at": "2026-11-15T21:00:44Z",
+  "errors": [
+    {
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/utils.py",
+      "reason": "syntax error while parsing AST from file"
+    }
+  ],
+  "generated_at": "2026-12-07T08:20:05Z",
   "metrics": {
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/first_party/organizer.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/first_party/currency_tool.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -11,11 +16,11 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 65,
+      "loc": 46,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/__init__.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/__init__.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -24,37 +29,37 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 41,
+      "loc": 127,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/__main__.py": {
-      "CONFIDENCE.HIGH": 0,
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py": {
+      "CONFIDENCE.HIGH": 4,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 0,
+      "SEVERITY.LOW": 4,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 4,
+      "loc": 429,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/cli.py": {
-      "CONFIDENCE.HIGH": 2,
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py": {
+      "CONFIDENCE.HIGH": 12,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 1,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 3,
+      "SEVERITY.LOW": 13,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 201,
+      "loc": 680,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/ipython.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_textwrap.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -63,11 +68,102 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 42,
+      "loc": 154,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/main.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_utils.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 29,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_winconsole.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 223,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py": {
+      "CONFIDENCE.HIGH": 6,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 6,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 2816,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py": {
+      "CONFIDENCE.HIGH": 4,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 4,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 467,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/exceptions.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 281,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/formatting.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 258,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/globals.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 45,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/parser.py": {
       "CONFIDENCE.HIGH": 1,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -76,11 +172,24 @@
       "SEVERITY.LOW": 1,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 396,
+      "loc": 382,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/parser.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/shell_completion.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 585,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/termui.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -89,11 +198,24 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 149,
+      "loc": 823,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/variables.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/testing.py": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 3,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 644,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/types.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -102,11 +224,16 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 64,
+      "loc": 1083,
       "nosec": 0,
       "skipped_tests": 0
     },
-    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/version.py": {
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/utils.py": {
+      "loc": 506,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/reqeusts/reqeusts.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
@@ -115,30 +242,113 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1,
+      "loc": 0,
       "nosec": 0,
       "skipped_tests": 0
     },
     "_totals": {
-      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.HIGH": 34,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 1,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 4,
+      "SEVERITY.LOW": 35,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 963,
+      "loc": 9578,
       "nosec": 0,
       "skipped_tests": 0
     }
   },
   "results": [
     {
-      "code": "8 if sys.platform == \"win32\":\n9     from subprocess import Popen\n10 \n",
+      "code": "76             self.detach()\n77         except Exception:\n78             pass\n79 \n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 77,
+      "line_range": [
+        77,
+        78
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "169             return False\n170         except Exception:\n171             pass\n172         return default\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 170,
+      "line_range": [
+        170,
+        171
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "431             os.path.dirname(filename),\n432             f\".__atomic-write{random.randrange(1 << 32):08x}\",\n433         )\n",
+      "col_offset": 13,
+      "end_col_offset": 38,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 330,
+        "link": "https://cwe.mitre.org/data/definitions/330.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "line_number": 432,
+      "line_range": [
+        432
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_calls.html#b311-random",
+      "test_id": "B311",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "567             cache[stream] = rv\n568         except Exception:\n569             pass\n570         return rv\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 568,
+      "line_range": [
+        568,
+        569
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "557     \"\"\"\n558     import subprocess\n559 \n",
       "col_offset": 4,
-      "end_col_offset": 32,
-      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/cli.py",
+      "end_col_offset": 21,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
         "id": 78,
@@ -146,19 +356,19 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Consider possible security implications associated with the subprocess module.",
-      "line_number": 9,
+      "line_number": 558,
       "line_range": [
-        9
+        558
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess",
       "test_id": "B404",
       "test_name": "blacklist"
     },
     {
-      "code": "231             p = Popen(\n232                 command, universal_newlines=True, bufsize=0, shell=False, env=cmd_env\n233             )\n234         except FileNotFoundError:\n235             print(f\"Command not found: {command[0]}\", file=sys.stderr)\n",
-      "col_offset": 16,
-      "end_col_offset": 13,
-      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/cli.py",
+      "code": "585         [str(cmd_path)] + cmd_params,\n586         shell=False,\n587         stdin=subprocess.PIPE,\n588         env=env,\n589         errors=\"replace\",\n590         text=True,\n591     )\n592     # With ``text=True``, ``c.stdin`` is already a text stream that encodes\n593     # writes for the pager process (honoring ``errors=\"replace\"``).\n594     stdin = t.cast(t.TextIO, c.stdin)\n",
+      "col_offset": 8,
+      "end_col_offset": 5,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
         "id": 78,
@@ -166,21 +376,169 @@
       },
       "issue_severity": "LOW",
       "issue_text": "subprocess call - check for execution of untrusted input.",
-      "line_number": 232,
+      "line_number": 586,
       "line_range": [
-        231,
-        232,
-        233
+        584,
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
       "test_id": "B603",
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "242         try:\n243             os.execvpe(command[0], args=command, env=cmd_env)\n244         except FileNotFoundError:\n",
-      "col_offset": 12,
+      "code": "643     \"\"\"\n644     import subprocess\n645     import tempfile\n",
+      "col_offset": 4,
+      "end_col_offset": 21,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 644,
+      "line_range": [
+        644
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "657         f.close()\n658         subprocess.call([str(cmd_path), *cmd_params, f.name])\n659     finally:\n",
+      "col_offset": 8,
       "end_col_offset": 61,
-      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/cli.py",
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 658,
+      "line_range": [
+        658
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "713         import shlex\n714         import subprocess\n715 \n",
+      "col_offset": 8,
+      "end_col_offset": 25,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 714,
+      "line_range": [
+        714
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "726             # Windows paths.\n727             c = subprocess.Popen(\n728                 args=shlex.split(editor) + list(filenames),\n729                 env=environ,\n730             )\n731             exit_code = c.wait()\n",
+      "col_offset": 16,
+      "end_col_offset": 13,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 727,
+      "line_range": [
+        727,
+        728,
+        729,
+        730
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "797 def open_url(url: str, wait: bool = False, locate: bool = False) -> int:\n798     import subprocess\n799 \n",
+      "col_offset": 4,
+      "end_col_offset": 21,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 798,
+      "line_range": [
+        798
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "816         try:\n817             return subprocess.Popen(args, stderr=null).wait()\n818         finally:\n",
+      "col_offset": 19,
+      "end_col_offset": 54,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 817,
+      "line_range": [
+        817
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "824             try:\n825                 return subprocess.call(args)\n826             except OSError:\n",
+      "col_offset": 23,
+      "end_col_offset": 44,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 825,
+      "line_range": [
+        825
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "829             try:\n830                 os.startfile(url)  # type: ignore[attr-defined]\n831             except OSError:\n",
+      "col_offset": 16,
+      "end_col_offset": 33,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 78,
@@ -188,19 +546,79 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Starting a process without a shell.",
-      "line_number": 243,
+      "line_number": 830,
       "line_range": [
-        243
+        830
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b606_start_process_with_no_shell.html",
       "test_id": "B606",
       "test_name": "start_process_with_no_shell"
     },
     {
-      "code": "371         ):\n372             assert frame.f_back is not None\n373             frame = frame.f_back\n",
+      "code": "843         try:\n844             return subprocess.call(args)\n845         except OSError:\n",
+      "col_offset": 19,
+      "end_col_offset": 40,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 844,
+      "line_range": [
+        844
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "853             url = _unquote_file(url)\n854         c = subprocess.Popen([\"xdg-open\", url])\n855         if wait:\n",
       "col_offset": 12,
-      "end_col_offset": 43,
-      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/main.py",
+      "end_col_offset": 47,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 854,
+      "line_range": [
+        854
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "853             url = _unquote_file(url)\n854         c = subprocess.Popen([\"xdg-open\", url])\n855         if wait:\n",
+      "col_offset": 12,
+      "end_col_offset": 47,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 854,
+      "line_range": [
+        854
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "34 \n35 assert sys.platform == \"win32\"\n36 import msvcrt  # noqa: E402\n",
+      "col_offset": 0,
+      "end_col_offset": 30,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_winconsole.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
         "id": 703,
@@ -208,13 +626,363 @@
       },
       "issue_severity": "LOW",
       "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
-      "line_number": 372,
+      "line_number": 35,
       "line_range": [
-        372
+        35
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
       "test_id": "B101",
       "test_name": "assert_used"
+    },
+    {
+      "code": "203             self.flush()\n204         except Exception:\n205             pass\n206         return self.buffer.write(x)\n",
+      "col_offset": 8,
+      "end_col_offset": 16,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_winconsole.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 204,
+      "line_range": [
+        204,
+        205
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "802         # Assert to make the type checker happy.\n803         assert self.default_map is not None\n804         value = self.default_map[name]\n",
+      "col_offset": 8,
+      "end_col_offset": 43,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 803,
+      "line_range": [
+        803
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "1842         if args and callable(args[0]):\n1843             assert len(args) == 1 and not kwargs, (\n1844                 \"Use 'command(**kwargs)(callable)' to provide arguments.\"\n1845             )\n1846             (func,) = args\n",
+      "col_offset": 12,
+      "end_col_offset": 13,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 1843,
+      "line_range": [
+        1843,
+        1844,
+        1845
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "1891         if args and callable(args[0]):\n1892             assert len(args) == 1 and not kwargs, (\n1893                 \"Use 'group(**kwargs)(callable)' to provide arguments.\"\n1894             )\n1895             (func,) = args\n",
+      "col_offset": 12,
+      "end_col_offset": 13,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 1892,
+      "line_range": [
+        1892,
+        1893,
+        1894
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "2048                 cmd_name, cmd, args = self.resolve_command(ctx, args)\n2049                 assert cmd is not None\n2050                 ctx.invoked_subcommand = cmd_name\n",
+      "col_offset": 16,
+      "end_col_offset": 38,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 2049,
+      "line_range": [
+        2049
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "2070                 cmd_name, cmd, args = self.resolve_command(ctx, args)\n2071                 assert cmd is not None\n2072                 sub_ctx = cmd.make_context(\n",
+      "col_offset": 16,
+      "end_col_offset": 38,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 2071,
+      "line_range": [
+        2071
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "3511         \"\"\"\n3512         assert self.prompt is not None\n3513 \n",
+      "col_offset": 8,
+      "end_col_offset": 38,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 3512,
+      "line_range": [
+        3512
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "210         name = None\n211         assert cls is None, \"Use 'command(cls=cls)(callable)' to specify a class.\"\n212         assert not attrs, \"Use 'command(**kwargs)(callable)' to provide arguments.\"\n",
+      "col_offset": 8,
+      "end_col_offset": 82,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 211,
+      "line_range": [
+        211
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "211         assert cls is None, \"Use 'command(cls=cls)(callable)' to specify a class.\"\n212         assert not attrs, \"Use 'command(**kwargs)(callable)' to provide arguments.\"\n213 \n",
+      "col_offset": 8,
+      "end_col_offset": 83,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 212,
+      "line_range": [
+        212
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "235         if t.TYPE_CHECKING:\n236             assert cls is not None\n237             assert not callable(name)\n",
+      "col_offset": 12,
+      "end_col_offset": 34,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 236,
+      "line_range": [
+        236
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "236             assert cls is not None\n237             assert not callable(name)\n238 \n",
+      "col_offset": 12,
+      "end_col_offset": 37,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 237,
+      "line_range": [
+        237
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "196         if self.nargs > 1:\n197             assert isinstance(value, cabc.Sequence)\n198             holes = sum(x is UNSET for x in value)\n",
+      "col_offset": 12,
+      "end_col_offset": 51,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/parser.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 197,
+      "line_range": [
+        197
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "396         import shutil\n397         import subprocess\n398 \n",
+      "col_offset": 8,
+      "end_col_offset": 25,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/shell_completion.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 397,
+      "line_range": [
+        397
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "403         else:\n404             output = subprocess.run(\n405                 [bash_exe, \"--norc\", \"-c\", 'echo \"${BASH_VERSION}\"'],\n406                 stdout=subprocess.PIPE,\n407             )\n408             match = re.search(r\"^(\\d+)\\.(\\d+)\\.\\d+\", output.stdout.decode())\n",
+      "col_offset": 21,
+      "end_col_offset": 13,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/shell_completion.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 404,
+      "line_range": [
+        404,
+        405,
+        406,
+        407
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "105     def stop(self) -> bytes:\n106         assert self._tmpfile is not None, \"_FDCapture.start() was not called\"\n107         os.dup2(self.saved_fd, self._targetfd)\n",
+      "col_offset": 8,
+      "end_col_offset": 77,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/testing.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 106,
+      "line_range": [
+        106
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "569                         del os.environ[key]\n570                     except Exception:\n571                         pass\n572                 else:\n",
+      "col_offset": 20,
+      "end_col_offset": 28,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/testing.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 570,
+      "line_range": [
+        570,
+        571
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
+    },
+    {
+      "code": "579                         del os.environ[key]\n580                     except Exception:\n581                         pass\n582                 else:\n",
+      "col_offset": 20,
+      "end_col_offset": 28,
+      "filename": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/testing.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Pass detected.",
+      "line_number": 580,
+      "line_range": [
+        580,
+        581
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.8.6/plugins/b110_try_except_pass.html",
+      "test_id": "B110",
+      "test_name": "try_except_pass"
     }
   ]
 }

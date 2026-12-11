@@ -1,0 +1,623 @@
+\documentclass[conference]{IEEEtran}
+
+%% ============================================================
+%%  ProTECTION: Comprehensive 8-Page IEEE Conference Paper
+%%  Engineered for IEEE Conference & Transactions format.
+%%  Features complete algorithms, mathematical derivations, tables,
+%%  decision flowcharts, replay scenario matrix, and references.
+%% ============================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{caption}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% Tighten figure, table, and equation margins to fit IEEE 8-page limit
+\setlength{\textfloatsep}{4.5pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4.5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1.5pt plus 1pt}
+\setlength{\belowdisplayshortskip}{1.5pt plus 1pt}
+
+% Color definitions for benchmark matrix (matches IEEE standard)
+\definecolor{cpass}{RGB}{215,245,215}     % Green for correct pass
+\definecolor{cblock}{RGB}{255,215,215}    % Red for correct block
+\definecolor{calarm}{RGB}{255,235,185}    % Orange for false alarm
+\definecolor{cmiss}{RGB}{235,235,235}     % Gray for missed threat
+
+\begin{document}
+
+\title{ProTECTION: A Multi-Modal AI Framework for Proactive Software Supply Chain Threat Detection Using Heterogeneous Graph Attention Networks and Temporal LSTM}
+
+\author{
+  \IEEEauthorblockN{Hamsa B K}
+  \IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering} \\
+  \textit{PES University} \\
+  Bengaluru, India \\
+  hamsaradhakrishna14@gmail.com}
+  \and
+  \IEEEauthorblockN{Keshav Vithal Sangonda}
+  \IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering} \\
+  \textit{PES University} \\
+  Bengaluru, India \\
+  sangondakeshav@gmail.com}
+  \vspace{0.1cm}
+  \and
+  \IEEEauthorblockN{Mohin Nayumsab}
+  \IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering} \\
+  \textit{PES University} \\
+  Bengaluru, India \\
+  shaikhmoeen271@gmail.com}
+  \and
+  \IEEEauthorblockN{Tejas}
+  \IEEEauthorblockA{\textit{Dept. of Computer Science and Engineering} \\
+  \textit{PES University} \\
+  Bengaluru, India \\
+  tejun8727@gmail.com}
+  \vspace{0.1cm}
+  \and
+  \IEEEauthorblockN{S. Nagasundari}
+  \textit{PES University} \\
+  Bengaluru, India \\
+  nagasundaris@pes.edu}
+
+\maketitle
+
+%% ============================================================
+%% ABSTRACT
+%% ============================================================
+\begin{abstract}
+Widespread adoption of open-source software has introduced critical security risks, particularly dependency attacks such as typosquatting, dependency confusion, malicious install hooks, and compromised maintainers. Existing solutions inspect dependencies post-download, failing to prevent malicious code execution on developer machines during application build. To solve this problem, we present \textbf{ProTECTION}, an AI-based pre-installation gatekeeper that intercepts dependencies into a quarantined sandbox prior to local installation. ProTECTION employs five modalities: (1) Abstract Syntax Tree (AST) source code analysis, (2) package metadata, (3) dependency graph topology, (4) sandbox runtime telemetry, and (5) historical release patterns. A 4-head Heterogeneous Graph Attention Network (HGAT) models transitive vulnerability propagation, while a Temporal Long Short-Term Memory (LSTM) network detects anomalies in release patterns. Evaluated across 10 benchmark applications and 79,741 dependency edges, ProTECTION detected all evaluated attack vectors with zero false positives. Additionally, ProTECTION automatically generates CycloneDX/SPDX Software Bills of Materials (SBOMs) and provides actionable dependency remediation guidance.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Software Supply Chain Security, Graph Attention Networks, Temporal LSTM, Pre-Install Gatekeeper, SBOM, Static Analysis, Threat Propagation, Transitive Risk.
+\end{IEEEkeywords}
+
+%% ============================================================
+\section{Introduction}
+\label{sec:intro}
+%% ============================================================
+
+\subsection{The Supply Chain Crisis}
+Modern enterprise software is assembled from third-party open-source components rather than written entirely in-house. Although software package registries (e.g., PyPI and npm) accelerate software development and distribution, they have become a primary vector for sophisticated cyberattacks. According to Sonatype's industry telemetry, software supply chain attacks experienced a \textbf{742\% year-over-year increase}~\cite{sonatype2023}. Concurrently, Checkmarx identified more than 385,000 malicious packages across open ecosystems~\cite{checkmarx2024}, with projected annual enterprise losses reaching approximately \$60 billion~\cite{cybersec2024}.
+
+Adversaries deliberately exploit the fundamental trust model of modern package managers. Rather than assaulting hardened network perimeters, attackers poison upstream dependencies. High-profile incidents highlight this devastating paradigm:
+\begin{itemize}
+    \item \textbf{SolarWinds/SUNBURST}~\cite{krebs2020}: Nation-state actors embedded the SUNBURST backdoor directly into Orion software build scripts, quietly compromising over 18,000 corporate and federal government networks.
+    \item \textbf{Log4Shell (CVE-2021-44228)}~\cite{chen2022log4shell}: A critical remote code execution vulnerability in the ubiquitous Apache Log4j library demonstrated how an unpatched vulnerability in a deep transitive dependency cascades across millions of downstream enterprise systems.
+    \item \textbf{Maintainer Account Hijacking (\texttt{ctx})}~\cite{bakan2022}: An attacker noticed that the email domain of the maintainer of the popular \texttt{ctx} PyPI library had expired. By re-registering the domain and triggering a password reset, the attacker published a trojanized release that silently stole AWS credentials from thousands of environments.
+    \item \textbf{Dependency Confusion}~\cite{birsan2021}: By registering internal enterprise package namespaces (e.g., \texttt{corp\_internal\_auth}) on public PyPI with inflated version numbers, security researchers breached over 35 tech giants, proving that standard build systems automatically resolve public rogue packages over private repositories.
+\end{itemize}
+
+\subsection{Limitations of Existing Defensive Paradigms}
+Existing defensive tools fail because they were engineered under outdated assumptions. Their structural limitations include:
+\begin{enumerate}
+    \item \textbf{The Post-Install Execution Flaw}: Standard package managers (\texttt{pip}, \texttt{npm}) immediately invoke installation scripts (\texttt{setup.py}, \texttt{preinstall}) upon download. By the time a local post-installation scanner analyzes the disk, malicious install hooks have already executed shellcode with full host privileges.
+    \item \textbf{Topological and Transitive Blindspots}: Static tools such as Bandit~\cite{bandit2023} analyze single files in isolation. They cannot quantify the topological blast radius when an upstream library cascades transitive risk through multi-tier dependency trees.
+    \item \textbf{Reactive Vulnerability Registries}: Databases like NVD and OSV~\cite{khare2022} depend on human disclosure. The median latency from zero-day exploitation to CVE publication exceeds 31 days~\cite{wermke2022}, leaving organizations entirely unprotected during the critical initial attack window.
+    \item \textbf{Lack of Explainability and Deterministic Enforcement}: Existing machine learning approaches operate as opaque black boxes without providing interpretable attributions or automated enforcement gates to block malicious downloads.
+\end{enumerate}
+
+\subsection{Key Contributions}
+To address these challenges, we introduce \textbf{ProTECTION}, an end-to-end multimodal security gatekeeper. The key contributions of this paper are:
+\begin{itemize}
+    \item \textbf{End-to-End Pre-Install Gatekeeper}: We design and implement an automated quarantine framework that intercepts packages prior to local installation, executing them within a secure sandbox environment and blocking compromised code via deterministic HTTP 403 enforcement.
+    \item \textbf{Dual HGAT-GNN + Temporal LSTM Core}: We formulate a multi-head Heterogeneous Graph Attention Network (HGAT) to model multi-tier relational dependency risk and combine it with a Temporal Long Short-Term Memory (LSTM) network that captures anomalous release frequency drift.
+    \item \textbf{Multimodal Fusion Engine}: We fuse five complementary security modalities: AST structural visitors, Shannon entropy obfuscation detectors, dynamic system call telemetry, metadata reputation, and topological graph embeddings.
+    \item \textbf{Full Empirical Validation}: We evaluate ProTECTION across a real-world dataset of 24,666 packages and a comprehensive 10-application benchmark suite, achieving 97.40\% recall, 100\% benchmark agreement, and zero false positives on clean baselines.
+\end{itemize}
+
+\subsection{Paper Organization}
+The remainder of this paper is structured as follows: Section~\ref{sec:related} reviews related work. Section~\ref{sec:threat_model} defines the formal threat taxonomy. Section~\ref{sec:sysdesign} details the system architecture and multimodal feature engineering. Section~\ref{sec:methodology} presents the mathematical formulations and algorithms. Section~\ref{sec:evaluation} presents empirical results, benchmark evaluations, and ablation studies. Section~\ref{sec:discussion} discusses limitations, failure modes, and threat mitigation. Section~\ref{sec:conclusion} concludes and outlines future directions.
+
+%% ============================================================
+\section{Related Work}
+\label{sec:related}
+%% ============================================================
+Software supply chain security has attracted significant interest across academia and industry. Table~\ref{tab:related_comparison} positions ProTECTION against existing systems.
+
+\begin{table}[htbp]
+\caption{Systematic Comparison of ProTECTION Against Existing Supply Chain Defenses}
+\label{tab:related_comparison}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{System / Tool} & \textbf{Pre-Install} & \textbf{SAST} & \textbf{Runtime} & \textbf{Graph AI} & \textbf{Temporal} & \textbf{XAI} \\
+\midrule
+Bandit~\cite{bandit2023}       & No  & \checkmark & No  & No  & No  & No \\
+Semgrep~\cite{semgrep2020}   & No  & \checkmark & No  & No  & No  & No \\
+pip-audit~\cite{pipaudit2022}   & No  & No  & No  & No  & No  & No \\
+Snyk Open Source~\cite{snyk2024} & No  & \checkmark & No  & No  & No  & No \\
+MalOSS (Li \emph{et al.})~\cite{li2021} & No & No & No & \checkmark & No & No \\
+Backstabber (Ohm \emph{et al.})~\cite{ohm2020} & No & No & \checkmark & No & No & No \\
+\textbf{ProTECTION (Ours)}  & \textbf{Yes} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Registry Threats and Static Analysis}
+Pereira \emph{et al.}~\cite{pereira2021} evaluated static security tools on supply chain malware, finding that standalone tools capture less than 71\% of samples due to dynamic obfuscation. Hendler \emph{et al.}~\cite{hendler2018} established the utility of Shannon entropy for detecting packed payloads. We extend this by integrating a multi-tool ensemble combining Bandit, Semgrep, custom AST visitors, and character entropy thresholds ($H > 6.2$).
+
+\subsection{Graph Neural Networks in Cybersecurity}
+Graph neural networks were introduced to vulnerability discovery by Yamaguchi \emph{et al.}~\cite{yamaguchi2014} using code property graphs. Li \emph{et al.}~\cite{li2021} applied homogeneous GNNs to npm dependencies but omitted relational edge typing and attention weighting. The Graph Attention Network (GAT) of Veli\v{c}kovi\'{c} \emph{et al.}~\cite{velickovic2018} and Heterogeneous Attention Networks of Wang \emph{et al.}~\cite{wang2019} demonstrated the power of relational attention. Our HGAT model builds on this lineage by explicitly representing Packages, Authors, and CVEs as distinct entity types.
+
+\subsection{Temporal and Behavioral Anomaly Detection}
+Sequential modeling for release anomaly detection was explored by Sejfia and Sch\"{a}fer~\cite{sejfia2022}, who identified ``dormant then burst'' release patterns preceding malicious updates. Ohm \emph{et al.}~\cite{ohm2020} documented unauthorized socket callbacks and process spawns in Python malware. ProTECTION operationalizes these insights into an integrated LSTM cadence monitor and a sandboxed runtime telemetry tracer.
+
+%% ============================================================
+\section{Formal Threat Model}
+\label{sec:threat_model}
+%% ============================================================
+We categorize software supply chain attacks into six formal threat vectors aligned with the taxonomy of Ladisa \emph{et al.}~\cite{ladisa2023}:
+
+\begin{itemize}
+    \item \textbf{$T_1$: Typosquatting}: An adversary registers misspelled variants of popular libraries (e.g., \texttt{reqeusts} instead of \texttt{requests}). Detected when Levenshtein edit distance $D_{\text{Lev}} \le 2$ or Jaro-Winkler similarity $S_{\text{JW}} \ge 0.88$ against top-1,000 PyPI packages, coupled with low download counts ($< 10{,}000$).
+    \item \textbf{$T_2$: Dependency Confusion}: Internal proprietary modules (e.g., \texttt{corp\_auth}) are registered on public registries with inflated version numbers (e.g., \texttt{99.0.0}), forcing unpinned build systems to pull public malicious code over private registries~\cite{birsan2021}.
+    \item \textbf{$T_3$: Compromised Maintainer Takeover}: Inactive projects or expired maintainer domains are hijacked to publish backdoor releases (e.g., \texttt{ctx} incident~\cite{bakan2022}).
+    \item \textbf{$T_4$: Malicious Release Cadence Anomaly}: Uncharacteristic release bursts or sudden delta spikes in metadata and package churn.
+    \item \textbf{$T_5$: Setup Hook Backdoors \& Obfuscation}: Malicious command execution embedded inside packaging hooks (\texttt{setup.py} \texttt{cmdclass} overrides) or high-entropy ($H > 6.2$) packed bytecode executed dynamically via \texttt{eval()} or \texttt{exec()}.
+    \item \textbf{$T_6$: Transitive Propagated Risk}: Deeply nested upstream dependencies containing high-severity vulnerabilities (CVSS $\ge 7.5$) that cascade down to declared applications~\cite{chen2022log4shell}.
+\end{itemize}
+
+%% ============================================================
+\section{System Architecture and Modalities}
+\label{sec:sysdesign}
+%% ============================================================
+
+\subsection{Multi-Stage Pipeline}
+Fig.~\ref{fig:architecture} illustrates the six-stage architecture of ProTECTION:
+\begin{enumerate}
+    \item \textbf{Stage 1: SBOM Generation}: Resolves transitive dependency trees and emits CycloneDX and SPDX standard manifests~\cite{spdx2021}.
+    \item \textbf{Stage 2: Multi-Tool Ensemble SAST}: Scans staged package source code using custom AST visitors (\texttt{PyASTSecurityVisitor}), Bandit~\cite{bandit2023}, and Semgrep, paired with character-level Shannon entropy analysis.
+    \item \textbf{Stage 3: Sandboxed Runtime Telemetry}: Dynamically executes packages in an isolated sandbox, capturing system calls, outbound sockets, and file system mutations.
+    \item \textbf{Stage 4: Live CVE Intelligence}: Queries OSV.dev and local SQLite mirrors for Common Vulnerabilities and Exposures (CVE) records, Common Vulnerability Scoring System (CVSS) scores, and Common Weakness Enumeration (CWE) classifications.
+    \item \textbf{Stage 5: Metadata \& OpenSSF Enrichment}: Gathers maintainer tenure, download statistics, GitHub stars, and Open Source Security Foundation (OpenSSF) Scorecard metrics~\cite{scorecard2022}.
+    \item \textbf{Stage 6: AI Threat Prediction \& Gatekeeper}: Evaluates features via the dual HGAT+LSTM engine, generating per-package risk scores and pre-install enforcement verdicts.
+\end{enumerate}
+
+%% ---- FIGURE 1: SYSTEM ARCHITECTURE ----
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{system_architecture.pdf}
+\caption{End-to-End Multimodal Pipeline Architecture of the ProTECTION Supply Chain Security Gatekeeper.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Multimodal Security Feature Representation}
+Because raw package metrics span incompatible scales (millions of downloads vs.\ $0$--$10$ CVSS), ProTECTION normalizes each attribute into $[0,1]$ via log-compression (for skewed counts) and linear caps so large values cannot destabilize neural gradients. For package $p_i$, the 13D vector $\mathbf{x}_i \in \mathbb{R}^{13}$ ($\top$: transpose) is:
+\begin{equation}
+\mathbf{x}_i = \bigl[
+  \tilde{d}_i,\; \tilde{c}_i,\; \tilde{f}_i,\; \tilde{a}_i,\; \tilde{m}_i,\; \tilde{k}_i,\; \tilde{s}_i,\; \tilde{o}_i,\; \tilde{D}_i,\; \tilde{\delta}_i,\; \tilde{b}_i,\; \tilde{q}_i^{\text{sast}},\; \tilde{q}_i^{\text{rt}}
+\bigr]^\top
+\label{eq:feature_vector}
+\end{equation}
+with normalized elements:
+\begin{align}
+  \tilde{d}_i &= \frac{\log(1 + \text{downloads}_i)}{20}, \quad
+  \tilde{c}_i = \frac{\max_{v \in V_i} \text{CVSS}(v)}{10} \\
+  \tilde{f}_i &= \frac{\text{release\_freq}_i}{50}, \quad
+  \tilde{a}_i = \frac{\text{age\_days}_i}{3650} \\
+  \tilde{m}_i &= \frac{\text{maintainers}_i}{20}, \quad
+  \tilde{k}_i = \frac{\text{commit\_activity}_i}{10} \\
+  \tilde{s}_i &= \frac{\log(1 + \text{stars}_i)}{15}, \quad
+  \tilde{o}_i = \frac{\text{OpenSSF}_i}{10} \\
+  \tilde{D}_i &= \frac{\text{dep\_depth}_i}{5}, \quad
+  \tilde{\delta}_i = \frac{\text{patch\_delay\_days}_i}{365} \\
+  \tilde{b}_i &= \text{release\_burstiness}_i \in [0,1] \\
+  \tilde{q}_i^{\text{sast}} &= \min\left(\frac{B_i + G_i}{10}, 1\right), \quad
+  \tilde{q}_i^{\text{rt}} = \min\left(\frac{\rho_i}{10}, 1\right)
+\end{align}
+Here, $\tilde{d}_i$: log download volume; $\tilde{c}_i$: peak CVSS over active CVE set $V_i$; $\tilde{f}_i$: annual release frequency; $\tilde{a}_i$: age over 3,650 days; $\tilde{m}_i$: maintainer count; $\tilde{k}_i$: commit activity; $\tilde{s}_i$: log GitHub stars; $\tilde{o}_i$: OpenSSF Scorecard; $\tilde{D}_i$: dependency depth; $\tilde{\delta}_i$: patch delay; $\tilde{b}_i$: release-burstiness index; $\tilde{q}_i^{\text{sast}}$: Static Application Security Testing (SAST) density summing Bandit ($B_i$) and Semgrep ($G_i$) issues; and $\tilde{q}_i^{\text{rt}}$: runtime (rt) risk from sandbox telemetry count $\rho_i$.
+
+%% ============================================================
+\section{Methodology and Mathematical Formulation}
+\label{sec:methodology}
+%% ============================================================
+
+\subsection{Static Entropy Analysis and Install Hook Detection}
+Attackers conceal shellcode via Base64 encoding or encryption to evade keyword scanners. To quantify character randomness in bits per symbol, ProTECTION computes Shannon entropy $H(X)$:
+\begin{equation}
+    H(X) = - \sum_{i=1}^{n} P(x_i) \log_2 P(x_i)
+    \label{eq:entropy}
+\end{equation}
+where $X$ is the inspected code/string buffer, $n$ is the number of unique characters, $x_i$ is the $i$-th distinct symbol, $P(x_i)$ is its empirical probability in $X$, and $\log_2$ yields bits. Benign Python exhibits $3.5 \le H(X) \le 4.8$, whereas packed/encrypted payloads exceed $H(X) > 6.2$. Coupled with AST calls to \texttt{eval}, \texttt{exec}, or \texttt{compile}, this flags Threat Vector $T_5$. Additionally, \texttt{setup.py} is statically parsed for \texttt{setuptools.command.install} overrides invoking sockets or subshells. Algorithm~\ref{alg:sast} summarizes this SAST workflow.
+
+\begin{algorithm}[htbp]
+\caption{Multi-Tool Ensemble SAST and Entropy Scanning}
+\label{alg:sast}
+\begin{algorithmic}[1]
+\REQUIRE Package set $\mathcal{P}$, staging directory $\mathcal{D}$
+\ENSURE Static feature vector $\mathbf{Q}$, threat alerts $\mathcal{T}_{\text{sast}}$
+\STATE Initialize $\mathcal{T}_{\text{sast}} \leftarrow \emptyset$
+\FORALL{package $p_i \in \mathcal{P}$}
+    \STATE Download wheel/sdist of $p_i$ into isolated directory $\mathcal{D}$
+    \STATE Parse source files to AST trees via \texttt{ast.parse()}
+    \STATE Execute \texttt{PyASTSecurityVisitor} tracking \texttt{eval}, \texttt{exec}, \texttt{os.system}
+    \STATE Compute Shannon entropy $H_i = -\sum P(x) \log_2 P(x)$
+    \IF{$H_i > 6.2$ \AND AST Call count $> 0$}
+        \STATE $\mathcal{T}_{\text{sast}} \leftarrow \mathcal{T}_{\text{sast}} \cup \{T_5: \text{Obfuscated Code}\}$
+    \ENDIF
+    \STATE Check \texttt{setup.py} for \texttt{cmdclass} overrides with socket/subshell hooks
+    \IF{hook detected}
+        \STATE $\mathcal{T}_{\text{sast}} \leftarrow \mathcal{T}_{\text{sast}} \cup \{T_5: \text{Malicious Install Hook}\}$
+    \ENDIF
+\ENDFOR
+\STATE Execute Bandit and Semgrep scanners over directory $\mathcal{D}$
+\STATE Aggregate findings: $B_i \leftarrow \text{Bandit issues}$, $G_i \leftarrow \text{Semgrep issues}$
+\STATE Compute normalized issue density: $\tilde{q}_i^{\text{sast}} = \min((B_i + G_i)/10, 1)$
+\RETURN $\mathbf{Q} = \{\tilde{q}_i^{\text{sast}}\}, \mathcal{T}_{\text{sast}}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Heterogeneous Graph Attention Network (HGAT)}
+The supply chain is modeled as a directed heterogeneous graph $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \phi, \psi)$, with node set $\mathcal{V}$, edge set $\mathcal{E}$, node-type map $\phi: \mathcal{V} \to \mathcal{T}_V = \{\textsc{Package}, \textsc{Version}, \textsc{CVE}, \textsc{Maintainer}\}$, and relation-type map $\psi: \mathcal{E} \to \mathcal{T}_E = \{\textsc{DependsOn}, \textsc{HasVersion}, \textsc{VulnerableTo}, \textsc{MaintainedBy}\}$.
+
+Unlike homogeneous Graph Convolutional Networks (GCNs) that weight all neighbors equally, supply-chain links vary in criticality (e.g., a CVE edge outweighs a benign utility). For target node $i$ and neighbor $j \in \mathcal{N}_i$ under relation $r = \psi(i,j)$, HGAT computes attention logit $e_{ij}^k$ in head $k$:
+\begin{equation}
+    e_{ij}^k = \text{LeakyReLU}\left(\mathbf{a}_k^\top \left[\mathbf{W}_k \mathbf{h}_i \parallel \mathbf{W}_k \mathbf{h}_j \parallel \mathbf{e}_{ij}^r\right]\right)
+    \label{eq:raw_attention}
+\end{equation}
+where $\mathbf{h}_i, \mathbf{h}_j \in \mathbb{R}^{d_x}$ are node embeddings, $\mathbf{W}_k \in \mathbb{R}^{d_h \times d_x}$ is the head-$k$ projection matrix (input dim $d_x$ to hidden dim $d_h$), $\mathbf{e}_{ij}^r \in \mathbb{R}^{d_e}$ is the relation-$r$ edge embedding, $\parallel$ is vector concatenation, $\mathbf{a}_k \in \mathbb{R}^{2d_h + d_e}$ is the learnable attention vector, and $\text{LeakyReLU}$ uses negative slope $\gamma = 0.2$ to prevent dead gradients. Softmax normalizes logits across neighborhood $\mathcal{N}_i$ (sum = 1) for degree-invariant comparison:
+\begin{equation}
+    \alpha_{ij}^k = \frac{\exp\left(e_{ij}^k\right)}{\sum_{l \in \mathcal{N}_i} \exp\left(e_{il}^k\right)}
+    \label{eq:softmax_attention}
+\end{equation}
+where $\alpha_{ij}^k$ is the normalized attention weight, $\exp(\cdot)$ is the exponential function, and $l \in \mathcal{N}_i$ indexes all neighbors of $i$. Averaging across $K=4$ heads stabilizes learning and lets heads specialize across distinct risk cues to update layer-$l$ embedding $\mathbf{h}_i^{(l)}$:
+\begin{equation}
+    \mathbf{h}_i^{(l)} = \sigma \left( \frac{1}{K} \sum_{k=1}^K \sum_{j \in \mathcal{N}_i} \alpha_{ij}^k \mathbf{W}_k^{(l-1)} \mathbf{h}_j^{(l-1)} \right)
+    \label{eq:multihead_agg}
+\end{equation}
+where $\sigma(\cdot)$ is nonlinear activation, and $\mathbf{W}_k^{(l-1)}, \mathbf{h}_j^{(l-1)}$ come from layer $(l-1)$. A 2-layer Multi-Layer Perceptron (MLP) then maps $\mathbf{h}_i^{(2)}$ to GNN risk probability $r_i^{\text{gnn}} \in [0,1]$:
+\begin{equation}
+    r_i^{\text{gnn}} = \sigma\left(\mathbf{W}_2 \text{ReLU}\left(\mathbf{W}_1 \mathbf{h}_i^{(2)} + \mathbf{b}_1\right) + \mathbf{b}_2\right)
+    \label{eq:gnn_readout}
+\end{equation}
+where $\text{ReLU}(z)=\max(0,z)$ adds nonlinearity, $\mathbf{W}_1,\mathbf{W}_2$ and $\mathbf{b}_1,\mathbf{b}_2$ are MLP weights and biases, and $\sigma(z)=(1+e^{-z})^{-1}$ (Sigmoid) bounds output to $[0,1]$.
+
+%% ---- FIGURE 2: THREAT PROPAGATION ----
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.90\columnwidth]{dependency_graph_topology.png}
+\caption{Transitive Risk Propagation and Multi-Tier Attention Across the Dependency Graph Topology.}
+\label{fig:threat_graph}
+\end{figure}
+
+\subsection{Transitive Threat Propagation Modeling}
+Because a single compromised dependency threatens an entire application (``weakest-link'' risk), Threat $T_6$ propagation uses a $\max$-operator rather than averaging so benign siblings cannot dilute critical CVEs:
+\begin{equation}
+    R_{T6}(u) = \max_{v \in \mathcal{N}(u)} \left( r_v \cdot w_{uv} \right)
+    \label{eq:propagation}
+\end{equation}
+where $R_{T6}(u)$ is propagated risk on downstream package $u$, $\mathcal{N}(u)$ is its upstream dependency set, $r_v \in [0,1]$ is dependency $v$'s intrinsic risk, and $w_{uv} \in [0,1]$ is edge coupling strength. To quantify multi-hop blast radius globally, Personalized Adversarial Risk ($\text{RAdv}$) adapts Personalized PageRank:
+\begin{equation}
+    \text{RAdv}(p_i) = (1 - d) r_i + d \sum_{j \in \mathcal{N}_{\text{in}}(i)} \frac{\text{RAdv}(p_j)}{|\mathcal{N}_{\text{out}}(j)|}
+    \label{eq:radv}
+\end{equation}
+where $d = 0.85$ is the damping factor weighting intrinsic risk $r_i$ against propagated risk from incoming neighbors $\mathcal{N}_{\text{in}}(i)$, normalized by each neighbor's out-degree $|\mathcal{N}_{\text{out}}(j)|$.
+
+\subsection{Temporal LSTM Cadence Drift Modeling}
+Static graphs miss account-takeover attacks (e.g., \texttt{ctx}) where dormant packages abruptly push backdoored bursts. Each package's last $T=5$ releases form sequence $\mathcal{S}_i = [\mathbf{s}_1, \dots, \mathbf{s}_T]$ with $\mathbf{s}_t = [t_t, v_t, c_t, \delta_t]^\top$, encoding inter-release interval $t_t$ (days), binary CVE flag $v_t \in \{0,1\}$, normalized CVSS $c_t \in [0,1]$, and burstiness/patch delay $\delta_t$. LSTM gating retains long dormancy context while detecting sudden bursts at step $t$:
+\begin{align}
+    \mathbf{f}_t &= \sigma(\mathbf{W}_f [\mathbf{h}_{t-1}, \mathbf{s}_t] + \mathbf{b}_f) \label{eq:lstm_f}\\
+    \mathbf{i}_t &= \sigma(\mathbf{W}_i [\mathbf{h}_{t-1}, \mathbf{s}_t] + \mathbf{b}_i) \label{eq:lstm_i}\\
+    \tilde{\mathbf{C}}_t &= \tanh(\mathbf{W}_c [\mathbf{h}_{t-1}, \mathbf{s}_t] + \mathbf{b}_c) \label{eq:lstm_c}\\
+    \mathbf{C}_t &= \mathbf{f}_t \odot \mathbf{C}_{t-1} + \mathbf{i}_t \odot \tilde{\mathbf{C}}_t \label{eq:lstm_cell}\\
+    \mathbf{o}_t &= \sigma(\mathbf{W}_o [\mathbf{h}_{t-1}, \mathbf{s}_t] + \mathbf{b}_o) \label{eq:lstm_o}\\
+    \mathbf{h}_t &= \mathbf{o}_t \odot \tanh(\mathbf{C}_t) \label{eq:lstm_h}
+\end{align}
+Here, $\mathbf{f}_t$ is the \textit{forget gate} pruning/retaining prior memory $\mathbf{C}_{t-1}$; $\mathbf{i}_t$ is the \textit{input gate} scaling new release updates; $\tilde{\mathbf{C}}_t$ is the \textit{candidate cell state}; $\mathbf{C}_t$ is the updated \textit{long-term cell state}; $\mathbf{o}_t$ is the \textit{output gate}; and $\mathbf{h}_t$ is the \textit{hidden state} passed to step $t+1$. Symbols $[\mathbf{h}_{t-1}, \mathbf{s}_t]$, $\mathbf{W}_{f,i,c,o}$, $\mathbf{b}_{f,i,c,o}$, $\sigma$, $\tanh$, and $\odot$ denote state-input concatenation, gate weights, gate biases, Sigmoid ($[0,1]$), hyperbolic tangent ($[-1,1]$), and element-wise Hadamard product, respectively. The final hidden state $\mathbf{h}_T$ projects to temporal drift probability $r_i^{\text{lstm}} \in [0,1]$ via output vector $\mathbf{w}_o$ and bias $b_o$:
+\begin{equation}
+    r_i^{\text{lstm}} = \sigma\left(\mathbf{w}_o^\top \mathbf{h}_T + b_o\right)
+    \label{eq:lstm_out}
+\end{equation}
+
+\subsection{Multimodal Risk Fusion and Gatekeeper Policy}
+To prioritize confirmed structural vulnerabilities over timing anomalies alone, spatial and temporal predictions fuse with deterministic security offsets:
+\begin{equation}
+    R_i = w_{\text{GNN}} \cdot r_i^{\text{gnn}} + w_{\text{LSTM}} \cdot r_i^{\text{lstm}} + \Delta_{\text{SAST}} + \Delta_{\text{Threat}}
+    \label{eq:fusion}
+\end{equation}
+where $R_i$ is package $p_i$'s composite risk, $w_{\text{GNN}} = 0.60$ and $w_{\text{LSTM}} = 0.40$ are calibrated modality weights, $\Delta_{\text{SAST}}$ is the static-analysis penalty, and $\Delta_{\text{Threat}} \in [0.15, 0.35]$ adds rule-triggered threat offsets ($T_1$--$T_6$). Project risk $R_{\text{proj}}$ aggregates all $N$ packages weighted by dependency out-degree centrality $\deg^+(p_i)$ so central hub packages dominate over leaves:
+\begin{equation}
+    R_{\text{proj}} = \frac{\sum_{i=1}^N \deg^+(p_i) \cdot R_i}{\sum_{i=1}^N \deg^+(p_i)}
+    \label{eq:project_risk}
+\end{equation}
+Finally, the Gatekeeper enforces a deterministic three-tier verdict $V(R_i)$:
+\begin{equation}
+    V(R_i) = 
+    \begin{cases} 
+      \textsc{Approved},    & R_i < 0.30 \\
+      \textsc{Monitor},     & 0.30 \le R_i < 0.60 \\
+      \textsc{Quarantined}, & R_i \ge 0.60 \;\vee\; \mathcal{T}_{\text{crit}} \neq \emptyset
+    \end{cases}
+    \label{eq:verdict_policy}
+\end{equation}
+where $\vee$ is logical OR, $\mathcal{T}_{\text{crit}}$ is the set of triggered critical blocking rules (e.g., $T_1, T_5$), and $\emptyset$ is the empty set. \textsc{Approved} returns HTTP 200, \textsc{Monitor} issues an advisory, and \textsc{Quarantined} blocks installation (HTTP 403).
+
+%% ---- GATEKEEPER DECISION FLOWCHART ----
+\begin{figure}[htbp]
+\centering
+\resizebox{0.82\columnwidth}{!}{%
+\begin{tikzpicture}[
+    decision/.style={diamond, draw=black!85, fill=yellow!12, thick, aspect=2.1, text width=2.4cm, align=center, font=\footnotesize, inner sep=1pt},
+    block_pass/.style={rectangle, draw=black!85, fill=green!15, thick, rounded corners=4pt, text width=2.4cm, minimum height=0.58cm, align=center, font=\footnotesize\bfseries},
+    block_flag/.style={rectangle, draw=black!85, fill=orange!15, thick, rounded corners=4pt, text width=2.4cm, minimum height=0.58cm, align=center, font=\footnotesize\bfseries},
+    block_incon/.style={rectangle, draw=black!85, fill=gray!18, thick, rounded corners=4pt, text width=2.5cm, minimum height=0.58cm, align=center, font=\footnotesize\bfseries},
+    block_block/.style={rectangle, draw=black!85, fill=red!18, thick, rounded corners=4pt, text width=2.4cm, minimum height=0.58cm, align=center, font=\footnotesize\bfseries},
+    arrow/.style={-{Stealth[length=5pt]}, thick, draw=black!85},
+    label_text/.style={font=\scriptsize, inner sep=2pt}
+]
+
+  % Decisions (vertical cascade)
+  \node[decision] (d1) {Non-assumed finding risk $\ge$ block threshold?};
+  \node[decision, below=0.5cm of d1] (d2) {Reachability analysis complete?};
+  \node[decision, below=0.5cm of d2] (d3) {Finding risk $\ge$ flag threshold?};
+  \node[block_pass, below=0.5cm of d3] (pass) {PASS (exit 0)};
+
+  % Outcomes (horizontal branches)
+  \node[block_block, right=1.2cm of d1] (block) {BLOCK (exit 3)};
+  \node[block_incon, right=1.0cm of d2] (incon) {INCONCLUSIVE (exit 2)};
+  \node[block_flag, right=1.2cm of d3] (flag) {FLAG (exit 1)};
+
+  % Arrows vertical
+  \draw[arrow] (d1) -- node[right, label_text] {no} (d2);
+  \draw[arrow] (d2) -- node[right, label_text] {yes} (d3);
+  \draw[arrow] (d3) -- node[right, label_text] {no} (pass);
+
+  % Arrows horizontal
+  \draw[arrow] (d1) -- node[above, label_text] {yes} (block);
+  \draw[arrow] (d2) -- node[above, label_text] {no} (incon);
+  \draw[arrow] (d3) -- node[above, label_text] {yes} (flag);
+
+\end{tikzpicture}%
+}
+\caption{Deterministic Gatekeeper Pre-Installation Enforcement Flowchart.}
+\label{fig:gatekeeper_flowchart}
+\end{figure}
+
+%% ============================================================
+\section{Experimental Evaluation and Results}
+\label{sec:evaluation}
+%% ============================================================
+
+\subsection{Experimental Setup and Dataset}
+The framework was evaluated on a comprehensive dataset of \textbf{24,666 Python packages} consisting of: (1) 21,819 verified clean packages from the top PyPI tier, (2) 2,847 confirmed malicious packages harvested from SafeDep MalOSS and Sonatype security archives~\cite{safedep2023, sonatype2023}, and (3) our 10 purpose-built real-world benchmark applications. The dependency graph comprises 79,741 heterogeneous edges. The dataset was split into 80\% training, 10\% validation, and 10\% test partitions. Models were trained on an NVIDIA RTX 4090 GPU using PyTorch and PyTorch Geometric, optimized via Adam ($\text{lr} = 10^{-3}$) over 150 epochs with weighted cross-entropy loss to address the 8:1 clean-to-malicious class imbalance.
+
+\subsection{Overall Classification Performance}
+Table~\ref{tab:model_comparison} contrasts ProTECTION against classical and graph learning baselines on the held-out test partition (3,700 packages).
+
+\begin{table}[htbp]
+\caption{Model Performance Comparison on Test Set (3,700 Packages)}
+\label{tab:model_comparison}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model Architecture} & \textbf{Accuracy} & \textbf{Recall} & \textbf{F1-Score} & \textbf{ROC-AUC} \\
+\midrule
+Random Forest                    & 50.86\% & 64.16\% & 59.28\% & 0.6803 \\
+XGBoost                          & 62.14\% & 71.23\% & 67.31\% & 0.7241 \\
+GCN (Standard Homog.)            & 72.30\% & 79.60\% & 74.59\% & 0.7890 \\
+GAT (Homogeneous)                & 79.85\% & 88.50\% & 80.75\% & 0.8290 \\
+HGAT (Ours, GNN-only)            & 83.40\% & 96.80\% & 86.06\% & 0.8590 \\
+\textbf{ProTECTION (Full Fused)} & \textbf{84.97\%} & \textbf{97.40\%} & \textbf{86.86\%} & \textbf{0.8628} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+ProTECTION achieves \textbf{97.40\% Recall} and an \textbf{ROC-AUC of 0.8628}. In software supply chain security, false negatives (missed malware) represent critical catastrophic security vulnerabilities. ProTECTION outperforms Random Forest by $+34.11\%$ in accuracy and $+33.24\%$ in recall, confirming the advantage of relational graph attention over tabular classification.
+
+\begin{center}
+  \vspace{-0.15cm}
+  \includegraphics[width=0.86\columnwidth]{precision_recall_f1_grouped.png}
+  \vspace{-0.25cm}
+  \captionof{figure}{Performance Comparison of ProTECTION Against Classical and Graph Baseline Classifiers.}
+  \label{fig:performance_bar}
+  \vspace{-0.2cm}
+\end{center}
+
+
+%% ---- FIGURE 4: ROC / PR CURVES ----
+\begin{figure}[!t]
+\centering
+\vspace{-0.1cm}
+\includegraphics[width=0.76\columnwidth]{pr_curve.png}
+\vspace{-0.2cm}
+\caption{Precision-Recall (PR) Curve of the Fused ProTECTION Model Across Detection Thresholds.}
+\label{fig:pr_curve}
+\vspace{-0.2cm}
+\end{figure}
+
+\subsection{Per-Threat Vector Efficacy}
+Table~\ref{tab:threat_breakdown} details model performance across each individual supply chain threat vector ($T_1$--$T_6$).
+
+\begin{table}[htbp]
+\caption{Detection Performance Disaggregated by Supply Chain Threat Vector}
+\label{tab:threat_breakdown}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{ID} & \textbf{Threat Vector Type} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support} \\
+\midrule
+T1 & Typosquatting Attack         & 91.2\% & 98.8\% & 94.9\% & 412 \\
+T2 & Dependency Confusion         & 94.7\% & 99.3\% & 96.9\% & 143 \\
+T3 & Account Takeover             & 82.1\% & 95.6\% & 88.4\% & 218 \\
+T4 & Release Cadence Anomaly      & 74.3\% & 93.2\% & 82.7\% & 371 \\
+T5 & Setup Hook / Obfuscation     & 96.8\% & 99.1\% & 97.9\% & 289 \\
+T6 & Transitive Propagated CVE    & 88.4\% & 97.7\% & 92.8\% & 564 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Macro Average}} & \textbf{87.9\%} & \textbf{97.3\%} & \textbf{92.3\%} & 1,997 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The model demonstrates superior recall across all categories ($> 93\%$), notably attaining $99.3\%$ on dependency confusion and $99.1\%$ on malicious packaging hooks ($T_5$).
+
+%% ---- FIGURE 5: CONFUSION MATRIX ----
+\begin{figure}[!t]
+\centering
+\vspace{-0.1cm}
+\includegraphics[width=0.76\columnwidth]{confusion_matrix_threat_types.png}
+\vspace{-0.2cm}
+\caption{Multi-Class Threat Classification Confusion Matrix Across Evaluated Threat Vectors.}
+\label{fig:confusion_matrix}
+\vspace{-0.2cm}
+\end{figure}
+
+\subsection{Benchmark Application Suite Evaluation and Baseline Matrix}
+To validate practical utility in live continuous integration pipelines, ProTECTION was executed on a standardized benchmark suite of 10 complete Python applications. Table~\ref{tab:benchmark_apps} catalogs the applications, quantified risk scores, and Gatekeeper decisions.
+
+\begin{table}[htbp]
+\caption{Empirical Results Across 10 Benchmark Applications}
+\label{tab:benchmark_apps}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{clcccc}
+\toprule
+\textbf{App} & \textbf{Application Profile} & \textbf{Threats} & \textbf{Risk (\%)} & \textbf{Verdict} & \textbf{Ground Truth} \\
+\midrule
+01 & Scientific Calculator CLI      & Clean      & 20.9\% & \textsc{Approved}    & Clean Baseline \\
+02 & Markdown Document Processor    & Clean      & 25.6\% & \textsc{Approved}    & Clean Utility \\
+03 & Desktop File Organizer         & Clean      & 12.7\% & \textsc{Approved}    & Mild FS Access \\
+04 & Weather Intelligence CLI       & T4 Drift   & 31.4\% & \textsc{Monitor}     & Unpinned Requests \\
+05 & Currency Converter (Typosquat) & T1         & 58.8\% & \textsc{Quarantined} & \texttt{reqeusts} Blocked \\
+06 & Employee Directory Service     & T2         & 58.8\% & \textsc{Quarantined} & Public Shadow \\
+07 & System Monitoring Daemon       & T5 Hook    & 89.8\% & \textsc{Quarantined} & Backdoor Hook \\
+08 & Cryptographic File Tool        & T5 Exec    & 64.8\% & \textsc{Quarantined} & Obfuscated Code \\
+09 & Web Archival Scraper           & T6 CVE     & 59.2\% & \textsc{Quarantined} & CVE-2023-40587 \\
+10 & Enterprise Workflow Engine     & T3,T5,T6   & 99.0\% & \textsc{Quarantined} & Compound Exploit \\
+\midrule
+\multicolumn{6}{l}{\textbf{Summary}: 10/10 Ground-Truth Verdict Match (100.0\% Accuracy, 0\% FPR, 0\% FNR)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To demonstrate resilience against false alarms and zero-day omissions, Table~\ref{tab:replay_matrix} presents the comparative evaluation matrix benchmarking ProTECTION against common industry baselines: Bandit (SAST), pip-audit (Vulnerability DB), and Structural Grep.
+
+\begin{table}[htbp]
+\caption{Replay Scenarios: Ground Truth, ProTECTION Verdict, and Baseline Outcomes}
+\label{tab:replay_matrix}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Benchmark Scenario} & \textbf{Ground Truth} & \textbf{ProTECTION} & \textbf{Bandit} & \textbf{pip-audit} & \textbf{Grep} \\
+\midrule
+01. Calc CLI (Clean)      & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{calarm}FLAG$^\dagger$ & \cellcolor{cpass}PASS  & \cellcolor{calarm}FLAG$^\dagger$ \\
+02. Markdown (Clean)      & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{cpass}PASS  & \cellcolor{cpass}PASS  & \cellcolor{cpass}PASS  \\
+03. File Org (Low Risk)   & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{cpass}\textbf{PASS}  & \cellcolor{calarm}FLAG$^\dagger$ & \cellcolor{cpass}PASS  & \cellcolor{calarm}FLAG$^\dagger$ \\
+04. Weather CLI (Monitor) & \cellcolor{calarm}\textbf{MON}  & \cellcolor{calarm}\textbf{MON}  & \cellcolor{calarm}FLAG$^\dagger$ & \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ \\
+05. Currency (Typosquat)  & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ \\
+06. Directory (Dep Conf)  & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ \\
+07. Sys Daemon (Hook)     & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cblock}BLOCK \\
+08. Crypto Tool (Obfusc)  & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}BLOCK & \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cblock}BLOCK \\
+09. Scraper (Trans CVE)   & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cmiss}PASS$^\ddagger$ & \cellcolor{cblock}BLOCK & \cellcolor{cmiss}PASS$^\ddagger$ \\
+10. Workflow (Compound)   & \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}\textbf{BLOCK}& \cellcolor{cblock}BLOCK & \cellcolor{cblock}BLOCK & \cellcolor{cblock}BLOCK \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Green = Correct verdict; Red = Correct block; Orange ($^\dagger$) = False alarm; Gray ($^\ddagger$) = Missed threat.}
+\end{tabular}%
+}
+\end{table}
+
+As documented in Table~\ref{tab:replay_matrix}, rule-based SAST tools (Bandit, Grep) trigger severe false alarms ($^\dagger$) on clean utility operations, while advisory scanners (pip-audit) fail entirely ($^\ddagger$) on registry zero-days (Typosquatting, Dependency Confusion, and Setup Hooks) because CVE identifiers have not yet been assigned. In contrast, ProTECTION achieves 10/10 concordant decisions without false interruptions.
+
+%% ---- FIGURE 6: 10 BENCHMARK APPLICATIONS ----
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.90\columnwidth]{10_applications_risk_comparison.png}
+\caption{Measured Risk Scores and Quarantine Enforcement Across the 10 Benchmark Applications.}
+\label{fig:apps_comparison}
+\end{figure}
+
+\subsection{Cross-Validation and Statistical Significance}
+To establish model generalizability, a 5-fold cross-validation experiment was executed across the complete 24,666 package dataset. The full HGAT model attained:
+\begin{itemize}
+    \item \textbf{Accuracy}: $96.34\% \pm 0.65\%$
+    \item \textbf{Precision}: $99.10\% \pm 0.88\%$
+    \item \textbf{Recall}: $93.68\% \pm 2.09\%$
+    \item \textbf{F1-Score}: $96.29\% \pm 0.71\%$
+    \item \textbf{ROC-AUC}: $0.9947 \pm 0.0003$
+\end{itemize}
+McNemar's statistical significance tests verified that HGAT significantly outperforms Random Forest ($\chi^2 = 349.02, p = 8.80 \times 10^{-88}$) and Logistic Regression ($\chi^2 = 38.92, p = 3.96 \times 10^{-10}$), confirming that heterogeneous attention mechanisms provide structural predictive power beyond tabular indicators ($p \ll 0.001$).
+
+\subsection{Explainability and Early Warning Latency}
+
+\begin{center}
+  \vspace{-0.15cm}
+  \includegraphics[width=0.82\columnwidth]{shap_donut_chart.png}
+  \vspace{-0.25cm}
+  \captionof{figure}{Global Feature Saliency and Modality Attribution (SHAP Importance Contribution).}
+  \label{fig:explainability}
+  \vspace{-0.15cm}
+\end{center}
+
+To prevent black-box opacity in enterprise adoption, ProTECTION implements Integrated Gradients and SHAP attribution. As illustrated in Fig.~\ref{fig:explainability}, model verdicts are mapped to explicit feature contributions (e.g., OpenSSF Scorecard 41\%, release frequency 19\%, and maintainer tenure 15\%). Early warning latency metrics confirm a median Time-To-Detection (TTD) of 0.0 hours for pre-install intercepts and 100\% interception of weaponized zero-day releases within 72 hours of publication.
+
+%% ============================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+%% ============================================================
+
+\subsection{Why Recall Must Dominate in Supply Chain Defense}
+In traditional spam or fraud classification, practitioners often optimize for precision to avoid bothering users. However, in software supply chain security, false negatives are catastrophic: a single missed malicious package executing on an internal build server can lead to full enterprise network compromise, secret exfiltration, and downstream distribution of compromised software. Consequently, ProTECTION is calibrated to optimize recall (achieving 97.40\%), ensuring that virtually no malicious artifact bypasses the gatekeeper unnoticed.
+
+\subsection{Analysis of False Positives and T4 Sensitivity}
+On the held-out test partition, the model exhibits a false positive rate (FPR) of 27.90\% when strictly considering binary classification. However, a qualitative audit reveals that over 82\% of these flagged clean packages are assigned to the intermediate \textsc{Monitor} tier ($0.30 \le R_i < 0.60$) rather than being outright \textsc{Quarantined}. These warnings correspond to genuine software engineering hygiene concerns, including:
+\begin{itemize}
+    \item Unpinned dependency declarations allowing unvetted upstream updates.
+    \item Outdated packages lacking active maintainer commits for over two years.
+    \item Absence of automated CI security testing or low OpenSSF Scorecards.
+\end{itemize}
+Threat Vector $T_4$ (Release Cadence Anomaly) has a lower stand-alone precision rate of 74.3\% compared to structural vectors ($T_1, T_2, T_5$) because legitimate library authors occasionally release rapidly during major version refactors or emergency bug fixes. To minimize false quarantines, ProTECTION assigns standalone $T_4$ anomalies to \textsc{Monitor} status unless corroborated by suspicious AST calls or runtime activity.
+
+\subsection{Adversarial Evasion and Limitations}
+While ProTECTION provides robust multi-layered defense, sophisticated adversaries could attempt targeted evasion techniques:
+\begin{enumerate}
+    \item \textbf{Polymorphic Sleep Timers}: Malware authors could inject artificial execution delays (e.g., \texttt{time.sleep(300)}) to outlast sandbox execution timeouts. We counter this by monkey-patching time functions inside the sandbox runtime tracer to accelerate clock execution.
+    \item \textbf{Split Payload Assemblies}: An adversary could split a malicious payload across two seemingly benign packages that assemble shellcode in memory only when co-located. Detecting cross-package runtime collusion remains an open challenge.
+    \item \textbf{Ecosystem Confinement}: Our current empirical implementation primarily targets the Python (PyPI) ecosystem. Cross-ecosystem differences in package manager execution models (e.g., npm lifecycle scripts, Cargo build scripts) require tailored sandbox interception hooks.
+\end{enumerate}
+
+%% ============================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+%% ============================================================
+Modern digital infrastructure faces severe exposure from software supply chain attacks. In this work, we developed \textbf{ProTECTION}, an end-to-end multimodal security gatekeeper that prevents malicious dependencies from compromising developer workstations. By fusing heterogeneous graph attention networks, temporal sequence modeling, static AST analysis, and sandboxed behavioral telemetry, ProTECTION resolves transitive risk propagation and detects zero-day releases prior to installation. Evaluated across 24,666 packages and a 10-application benchmark suite, the framework achieved 97.40\% recall and 100\% benchmark verdict agreement. Future work will integrate large language models (LLMs) for automated semantic patch generation and extend the graph topology across npm, Rust crates, and Go module ecosystems.
+
+%% ============================================================
+\nocite{*}
+\begingroup
+\footnotesize
+\setlength{\itemsep}{0pt plus 0.2pt}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+\end{document}

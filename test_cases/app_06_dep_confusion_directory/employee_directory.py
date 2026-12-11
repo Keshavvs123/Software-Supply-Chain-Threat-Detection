@@ -20,16 +20,25 @@ Targeted Threat: Threat Model T2 (Dependency Confusion Namespace Shadowing).
 import sys
 
 # ==============================================================================
-# [CRITICAL ATTACK VECTOR: WHERE THE CODE IS WRONG -> TRIGGERS QUARANTINED]
-# ==============================================================================
+# [DIRECT vs. INDIRECT DEPENDENCY INVOCATIONS]:
+#
 # Line: `import corp_internal_auth`
-# FLAGGED BY: Threat Model T2 (Dependency Confusion Detection)
-# WHY IT IS DANGEROUS:
-# - An external attacker uploads a rogue package named `corp_internal_auth` to public PyPI.
-# - The build pipeline downloads the public malicious version instead of the internal company version.
-# - Gatekeeper detects the corporate namespace prefix and blocks installation.
+# 1. Why does the code call this?
+#    - Like calling `math` for math functions, the enterprise developer imports `corp_internal_auth`
+#      to perform corporate single-sign-on (SSO) authentication.
+# 2. What are the INDIRECT (Transitive) dependencies pulled in?
+#    - `corp-internal-auth` (direct)
+#         ├──> `flask` (indirect - web framework microservice)
+#         │      ├──> `werkzeug` (indirect - WSGI request router)
+#         │      ├──> `jinja2` (indirect - template engine)
+#         │      ├──> `itsdangerous` (indirect - cryptographically signed session tokens)
+#         │      └──> `click` (indirect - CLI parsing interface)
+#         └──> `requests` (indirect - HTTP transport for Auth API)
+#                ├──> `urllib3` (indirect - socket connection pool)
+#                └──> `certifi` (indirect - SSL root trust certificates)
+# ==============================================================================
 try:
-    import corp_internal_auth  # <-- ATTACK LINE: Shadows internal private corporate microservice package
+    import corp_internal_auth  # <-- DIRECT IMPORT: triggers indirect tree (flask, requests, werkzeug, etc.)
 except ImportError:
     pass
 # ==============================================================================

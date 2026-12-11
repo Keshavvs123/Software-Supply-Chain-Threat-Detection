@@ -22,7 +22,7 @@
     "explainability": [
       "Verified PyPI Provenance & Clean AST"
     ],
-    "scan_time_ms": 174.0
+    "scan_time_ms": 183.9
   },
   {
     "app_dir": "app_02_clean_text_converter",
@@ -48,7 +48,7 @@
     "explainability": [
       "Verified PyPI Provenance & Clean AST"
     ],
-    "scan_time_ms": 36.6
+    "scan_time_ms": 35.7
   },
   {
     "app_dir": "app_03_low_risk_file_organizer",
@@ -74,7 +74,7 @@
     "explainability": [
       "Verified PyPI Provenance & Clean AST"
     ],
-    "scan_time_ms": 35.9
+    "scan_time_ms": 35.6
   },
   {
     "app_dir": "app_04_moderate_risk_weather_cli",
@@ -101,7 +101,7 @@
     "explainability": [
       "Verified PyPI Provenance & Clean AST"
     ],
-    "scan_time_ms": 35.7
+    "scan_time_ms": 35.4
   },
   {
     "app_dir": "app_05_typosquatting_currency_tool",
@@ -129,7 +129,7 @@
     "explainability": [
       "T1 Typosquatting Edit Distance <= 2"
     ],
-    "scan_time_ms": 36.1
+    "scan_time_ms": 36.5
   },
   {
     "app_dir": "app_06_dep_confusion_directory",
@@ -157,7 +157,7 @@
     "explainability": [
       "T2 Private Corp Namespace Spoofing"
     ],
-    "scan_time_ms": 41.0
+    "scan_time_ms": 40.8
   },
   {
     "app_dir": "app_07_backdoor_setup_hook_service",
@@ -187,7 +187,7 @@
       "AST SAST Injections Count=1 (+6%)",
       "T6 Graph Blast Radius / High CVSS"
     ],
-    "scan_time_ms": 36.0
+    "scan_time_ms": 35.6
   },
   {
     "app_dir": "app_08_obfuscated_crypto_service",
@@ -212,7 +212,7 @@
     "explainability": [
       "AST SAST Injections Count=1 (+6%)"
     ],
-    "scan_time_ms": 35.8
+    "scan_time_ms": 35.4
   },
   {
     "app_dir": "app_09_transitive_vulnerability_scraper",
@@ -240,7 +240,7 @@
     "explainability": [
       "T6 Graph Blast Radius / High CVSS"
     ],
-    "scan_time_ms": 41.9
+    "scan_time_ms": 40.9
   },
   {
     "app_dir": "app_10_critical_multivector_exploit",
@@ -272,6 +272,6 @@
       "T3 Upstream Maintainer Account Churn",
       "T6 Graph Blast Radius / High CVSS"
     ],
-    "scan_time_ms": 50.7
+    "scan_time_ms": 42.6
   }
 ]

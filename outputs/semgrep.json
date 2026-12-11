@@ -1,37 +1,53 @@
 {
   "version": "1.136.0",
   "results": [],
-  "errors": [],
+  "errors": [
+    {
+      "code": 3,
+      "level": "warn",
+      "type": "Syntax error",
+      "message": "Syntax error at line /Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/utils.py:298:\n `message` was unexpected",
+      "path": "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/utils.py"
+    }
+  ],
   "paths": {
     "scanned": [
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/downloads/python-dotenv/python_dotenv-1.2.4-py3-none-any.whl",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/first_party/organizer.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/downloads/click/click-8.5.1-py3-none-any.whl",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/first_party/currency_tool.py",
       "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/first_party/requirements.txt",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/__init__.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/__main__.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/cli.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/ipython.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/main.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/parser.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/py.typed",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/variables.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/dotenv/version.py",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/METADATA",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/RECORD",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/WHEEL",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/entry_points.txt",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/licenses/LICENSE",
-      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/python-dotenv/python_dotenv-1.2.4.dist-info/top_level.txt"
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/__init__.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_compat.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_termui_impl.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_textwrap.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_utils.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/_winconsole.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/core.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/decorators.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/exceptions.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/formatting.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/globals.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/parser.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/py.typed",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/shell_completion.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/termui.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/testing.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/types.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click/utils.py",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click-8.5.1.dist-info/METADATA",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click-8.5.1.dist-info/RECORD",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click-8.5.1.dist-info/WHEEL",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/click/click-8.5.1.dist-info/licenses/LICENSE.txt",
+      "/Users/hamsabk/Documents/project/outputs/_analyzer_staging/packages/reqeusts/reqeusts.py"
     ]
   },
   "time": {
     "rules": [],
-    "rules_parse_time": 0.11709809303283691,
+    "rules_parse_time": 0.11288094520568848,
     "profiling_times": {
-      "config_time": 0.6946671009063721,
-      "core_time": 0.4612452983856201,
-      "ignores_time": 0.00018787384033203125,
-      "total_time": 1.1564888954162598
+      "config_time": 0.7038757801055908,
+      "core_time": 0.6043961048126221,
+      "ignores_time": 0.0001819133758544922,
+      "total_time": 1.3087658882141113
     },
     "parsing_time": {
       "total_time": 0.0,
@@ -46,10 +62,10 @@
       "very_slow_files": []
     },
     "scanning_time": {
-      "total_time": 0.1647195816040039,
+      "total_time": 0.8578729629516602,
       "per_file_time": {
-        "mean": 0.006100725244592737,
-        "std_dev": 7.33639431010876e-05
+        "mean": 0.019063843621148005,
+        "std_dev": 0.001572841464891087
       },
       "very_slow_stats": {
         "time_ratio": 0.0,
@@ -86,13 +102,13 @@
       "project_level_time": 0.0,
       "file_level_time": 0.0,
       "rules_with_project_prefilters_ratio": 0.0,
-      "rules_with_file_prefilters_ratio": 0.9629629629629629,
-      "rules_selected_ratio": 0.06310013717421124,
-      "rules_matched_ratio": 0.06310013717421124
+      "rules_with_file_prefilters_ratio": 0.9624478442280946,
+      "rules_selected_ratio": 0.09596662030598054,
+      "rules_matched_ratio": 0.09596662030598054
     },
     "targets": [],
     "total_bytes": 0,
-    "max_memory_bytes": 276697856
+    "max_memory_bytes": 276173568
   },
   "engine_requested": "OSS",
   "skipped_rules": []

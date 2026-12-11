@@ -22,8 +22,22 @@ Targeted Threat: Threat Model T5 (High-Entropy Obfuscation & Dynamic Exec Backdo
 
 import base64
 import sys
+# ==============================================================================
+# [DIRECT vs. INDIRECT DEPENDENCY INVOCATIONS]:
+#
+# Line: `import cryptography`
+# 1. Why does the code call this?
+#    - Just like calling `math.sqrt()` for square root, the developer calls `cryptography`
+#      to perform AES/RSA cryptographic encryption and key derivation.
+# 2. What are the INDIRECT (Transitive) dependencies pulled in?
+#    - Python itself does not run raw C-level OpenSSL algorithms.
+#    - Therefore, `cryptography` automatically pulls:
+#       `cryptography` (direct)
+#          └──> `cffi` (indirect - C Foreign Function Interface bridge)
+#                 └──> `pycparser` (indirect - C parser written in Python to read C headers)
+# ==============================================================================
 try:
-    import cryptography
+    import cryptography  # <-- DIRECT IMPORT: triggers indirect chain (cffi -> pycparser)
 except ImportError:
     pass
 

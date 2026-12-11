@@ -479,7 +479,7 @@ def generate_comparison_chart(results: list):
     plt.yticks(y_pos, app_names, fontsize=10, fontweight='bold')
     plt.xlabel("Supply Chain Risk Score (%)", fontsize=12, fontweight='bold')
     plt.title("Empirical Validation Across 10 Test Applications: Expected vs. Measured Risk Score", fontsize=14, fontweight='bold', pad=15)
-    plt.xlim(0, 105)
+    plt.xlim(0, 118)
 
     # Annotate score values on bars
     for i, score in enumerate(measured_scores):
